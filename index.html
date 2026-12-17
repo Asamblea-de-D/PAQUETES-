@@ -1,117 +1,128 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paquetes Tigo al instante ⚡</title>
+<title>Paquetes Tio - Guatemala</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff}
-header{background:#020617;padding:20px;text-align:center}
-.logo{font-size:42px}
-h1{margin:5px 0;color:#facc15}
-.sub{color:#cbd5e1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;padding:20px;max-width:1000px;margin:auto}
-.card{background:#1e293b;border:2px solid #facc15;border-radius:16px;padding:20px;text-align:center}
-.precio{font-size:28px;color:#22c55e;font-weight:bold}
-.btn{display:block;background:#22c55e;color:#fff;text-decoration:none;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold}
-.btn2{display:block;background:#facc15;color:#000;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer}
-input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}
-.box{background:#1e293b;max-width:600px;margin:20px auto;padding:20px;border-radius:16px}
-.barra{background:#334155;height:18px;border-radius:10px;overflow:hidden}
-.relleno{background:#22c55e;height:100%}
-.pendiente{background:#f97316;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px}
-.pagado{background:#22c55e;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px}
+body{margin:0;background:#000;color:#39ff14;background-image:radial-gradient(circle at 20% 20%,#003300 0,transparent 40%),radial-gradient(circle at 80% 80%,#003300 0,transparent 40%)}
+a{color:#39ff14;text-decoration:none}
+.top{border:2px solid #39ff14;border-radius:18px;margin:12px;padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 0 18px #39ff14;background:#000}
+.logo{font-size:26px;font-weight:bold;color:#39ff14;text-shadow:0 0 10px #39ff14}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#8aff8a}
+nav a{margin:0 10px;font-weight:bold;font-size:14px}
+.wa{background:#39ff14;color:#000;padding:10px 16px;border-radius:12px;font-weight:bold;box-shadow:0 0 15px #39ff14}
+.hero{padding:30px 20px;max-width:1100px;margin:auto}
+.hero h1{font-size:56px;line-height:1;color:#39ff14;text-shadow:0 0 12px #39ff14,0 0 25px #39ff14;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:20px;max-width:1100px;margin:auto}
+.card{background:#001a00;border:2px solid #39ff14;border-radius:16px;padding:18px;box-shadow:0 0 15px #39ff14}
+.card h3{color:#39ff14;margin:5px 0}
+.tag{background:#39ff14;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
+.precio{font-size:28px;color:#39ff14;font-weight:bold}
+.btn{display:block;text-align:center;background:#39ff14;color:#000;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;box-shadow:0 0 12px #39ff14}
+.btn2{background:#000;color:#39ff14;border:2px solid #39ff14;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;box-shadow:0 0 12px #39ff14}
+.box{background:#001a00;border:2px solid #39ff14;border-radius:16px;box-shadow:0 0 15px #39ff14;max-width:900px;margin:20px auto;padding:20px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:2px solid #39ff14;background:#000;color:#39ff14}
+.barra{background:#003300;height:18px;border-radius:10px;overflow:hidden;border:1px solid #39ff14}
+.relleno{background:#39ff14;height:100%;box-shadow:0 0 12px #39ff14}
+.pagado{background:#39ff14;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.pendiente{background:#ffcc00;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
 .hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px;border-bottom:1px solid #39ff14;text-align:left}
+footer{border:2px solid #39ff14;border-radius:16px;margin:20px;padding:15px;text-align:center;box-shadow:0 0 15px #39ff14}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">⚡</div>
-<h1>PAQUETES DE INTERNET</h1>
-<p class="sub">Elegí tu paquete y solicitalo por WhatsApp</p>
-</header>
 
+<div class="top">
+<div class="logo">📦 Paquetes Tio<small>RECARGAS • PAQUETES • GAMER</small></div>
+<nav><a href="#">INICIO</a><a href="#paquetes">PAQUETES</a><a href="#videos">VIDEOS</a><a href="#portal">PORTAL CLIENTE (PIN)</a></nav>
+<a class="wa" target="_blank" href="https://wa.me/50246573297?text=Hola, quiero información de paquetes">WhatsApp: Escríbenos Ahora</a>
+</div>
+
+<div class="hero">
+<h1>COMPRA TUS<br>PAQUETES</h1>
+<p>Recargas instantáneas y paquetes de datos para Guatemala. Rápido, seguro y 24/7 — todo desde un solo lugar.</p>
+<a class="btn" style="display:inline-block;padding:14px 22px" target="_blank" href="https://wa.me/50246573297">💬 WhatsApp: Escríbenos Ahora</a>
+<a class="btn2" style="display:inline-block;width:auto;padding:14px 22px;margin-left:10px" href="#paquetes">Ver Paquetes →</a>
+<p>⚡ Entrega Instantánea &nbsp; 🛡 100% Seguro &nbsp; 🕐 Soporte 24/7</p>
+</div>
+
+<h2 style="text-align:center;color:#39ff14;text-shadow:0 0 10px #39ff14">PAQUETES DISPONIBLES</h2>
 <div class="grid" id="paquetes"></div>
 
-<div class="box">
-<h3>🔍 Consultá tu paquete</h3>
-<p>Escribí tu nombre tal como lo registraste:</p>
-<input id="buscar" placeholder="Tu nombre">
-<button class="btn2" onclick="consultar()">VER MI PAQUETE</button>
-<div id="resultado"></div>
+<div class="box" id="videos">
+<h3 style="text-align:center;color:#39ff14">VIDEOS CORTOS - CONSEJOS Y TUTORIALES</h3>
+<p>▶ Cómo ahorrar datos jugando Free Fire &nbsp;|&nbsp; ▶ Activa tu recarga nocturna en 30 segundos &nbsp;|&nbsp; ▶ ¿Qué paquete te conviene?</p>
+</div>
+
+<div class="box" id="portal">
+<h3>👤 PORTAL CLIENTE</h3>
+<p>Ingresá tu PIN para ver tu paquete, tu barra de tiempo y tu puntaje:</p>
+<input id="pin" placeholder="Tu PIN Ej. 1289">
+<button class="btn2" onclick="verPortal()">VER MI PAQUETE</button>
+<div id="portalResult"></div>
 </div>
 
 <div class="box">
-<h3>🔒 Panel del administrador</h3>
+<h3>🔒 PANEL DE CONTROL • ADMIN</h3>
 <div id="login">
 <input type="password" id="clave" placeholder="Clave del administrador">
 <button class="btn2" onclick="entrar()">ENTRAR AL PANEL</button>
-<p style="font-size:12px;color:#94a3b8">Solo el dueño puede entrar aquí</p>
 </div>
 <div id="panel" class="hidden">
 <input id="nombre" placeholder="Nombre del cliente * obligatorio">
+<input id="apellido" placeholder="Apellido">
+<input id="telefono" placeholder="Teléfono +502 XXXX XXXX">
 <select id="paqueteSel"></select>
-<label>Fecha que se le envió:</label>
-<input type="date" id="fecha">
-<select id="estado"><option value="pendiente">PENDIENTE de pago</option><option value="pagado">YA PAGÓ</option></select>
-<button class="btn2" onclick="guardar()">GUARDAR CLIENTE</button>
-<hr>
-<div id="lista"></div>
-<button class="btn2" style="background:#ef4444;color:#fff;margin-top:10px" onclick="salir()">CERRAR PANEL</button>
+<select id="estado"><option value="pendiente">PENDIENTE</option><option value="pagado">PAGADO / ACTIVO</option></select>
+<button class="btn2" onclick="guardar()">✓ REGISTRAR CLIENTE</button>
+<div id="lista" style="margin-top:15px"></div>
+<button class="btn2" style="margin-top:10px" onclick="location.reload()">CERRAR SESIÓN</button>
 </div>
 </div>
+
+<footer>PAQUETES TIO • Guatemala • Recargas y Paquetes Digitales • Pagos Seguros • 24/7 Atención por WhatsApp • © 2024 Paquetes Tio</footer>
 
 <script>
 const CLAVE="admin123";
 const WHATSAPP="50246573297";
 const PAQUETES=[
-{nombre:"Básico - 1 Día",dias:1,precio:5,desc:"Ideal para probar el servicio. Internet rápido por 24 horas."},
-{nombre:"Semanal - 7 Días",dias:7,precio:25,desc:"Perfecto para la semana. Redes, videos y tareas sin corte."},
-{nombre:"Quincenal - 15 Días",dias:15,precio:45,desc:"El más vendido. 15 días de internet sin preocuparte."},
-{nombre:"Mensual - 30 Días",dias:30,precio:75,desc:"Todo el mes conectado. El mejor precio por día."}
+{nombre:"PAQUETE DATOS 5GB",det:"500 Minutos + 5GB",dias:15,precio:50,tag:"MÁS POPULAR"},
+{nombre:"PAQUETE 10GB",det:"1000 Min + 10GB",dias:30,precio:90,tag:"RECOMENDADO"},
+{nombre:"ILIMITADO NOCTURNO",det:"Ilimitado 12am-6am",dias:7,precio:70,tag:"NOCTURNO"},
+{nombre:"PAQUETE GAMER 20GB",det:"1000 Min + 10GB + Bonus Gamer",dias:30,precio:150,tag:"NUEVO"}
 ];
-let clientes=JSON.parse(localStorage.getItem("clientes_v1")||"[]");
-function renderPaquetes(){
-document.getElementById("paquetes").innerHTML=PAQUETES.map(p=>`
-<div class="card"><h3>${p.nombre}</h3><div class="precio">Q${p.precio}</div><p>${p.desc}</p>
-<a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero solicitar el '+p.nombre+' de Q'+p.precio)}">SOLICITAR PAQUETE POR WHATSAPP</a></div>`).join("");
-document.getElementById("paqueteSel").innerHTML=PAQUETES.map((p,i)=>`<option value="${i}">${p.nombre} - Q${p.precio}</option>`).join("");
-document.getElementById("fecha").value=new Date().toISOString().slice(0,10);
+let clientes=JSON.parse(localStorage.getItem("tio_clientes")||"[]");
+function render(){
+document.getElementById("paquetes").innerHTML=PAQUETES.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.nombre}</h3><p>${p.det}<br>Vigencia: ${p.dias} DÍAS<br>Redes Sociales Incluidas</p><div class="precio">Q${p.precio}</div><a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero comprar '+p.nombre+' de Q'+p.precio)}">COMPRAR AHORA ></a></div>`).join("");
+document.getElementById("paqueteSel").innerHTML=PAQUETES.map((p,i)=>`<option value="${i}">${p.nombre} — Q${p.precio} (${p.dias} días)</option>`).join("");
 }
-function entrar(){if(document.getElementById("clave").value===CLAVE){document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");renderLista()}else alert("Clave incorrecta")}
-function salir(){location.reload()}
+function entrar(){if(document.getElementById("clave").value===CLAVE){login.classList.add("hidden");panel.classList.remove("hidden");lista()}else alert("Clave incorrecta")}
 function guardar(){
-let n=document.getElementById("nombre").value.trim();
-if(!n){alert("El nombre es obligatorio");return}
+let n=document.getElementById("nombre").value.trim();if(!n){alert("El nombre es obligatorio");return}
 let p=PAQUETES[+document.getElementById("paqueteSel").value];
-clientes.push({nombre:n,paquete:p.nombre,dias:p.dias,fecha:document.getElementById("fecha").value,estado:document.getElementById("estado").value});
-localStorage.setItem("clientes_v1",JSON.stringify(clientes));
-document.getElementById("nombre").value="";renderLista();alert("Cliente guardado");
+let pin=Math.floor(1000+Math.random()*9000);
+clientes.push({nombre:n,apellido:document.getElementById("apellido").value,telefono:document.getElementById("telefono").value,paquete:p.nombre,dias:p.dias,precio:p.precio,estado:document.getElementById("estado").value,fecha:new Date().toISOString().slice(0,10),pin:pin,puntos:50});
+localStorage.setItem("tio_clientes",JSON.stringify(clientes));
+alert("Cliente registrado. Su PIN es: "+pin+"\nMandáselo por WhatsApp");lista();
 }
-function diasRestantes(c){let fin=new Date(c.fecha);fin.setDate(fin.getDate()+c.dias);let hoy=new Date();return Math.ceil((fin-hoy)/86400000)}
-function renderLista(){
-document.getElementById("lista").innerHTML=clientes.map((c,i)=>{let r=diasRestantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
-return `<div style="border:1px solid #475569;border-radius:12px;padding:12px;margin:10px 0">
-<b>${c.nombre}</b> <span class="${c.estado}">${c.estado.toUpperCase()}</span><br>
-${c.paquete} | Vence en ${r} días<br>
-<div class="barra"><div class="relleno" style="width:${pct}%"></div></div>
-<button onclick="cambiar(${i})" style="margin-top:8px;padding:8px;border-radius:8px;border:none;cursor:pointer">Cambiar a ${c.estado=='pagado'?'PENDIENTE':'PAGADO'}</button>
-<button onclick="borrar(${i})" style="padding:8px;border-radius:8px;border:none;background:#ef4444;color:#fff;cursor:pointer">Borrar</button>
-</div>`}).join("")||"<p>Aún no hay clientes registrados</p>"}
-function cambiar(i){clientes[i].estado=clientes[i].estado=='pagado'?'pendiente':'pagado';localStorage.setItem("clientes_v1",JSON.stringify(clientes));renderLista()}
-function borrar(i){if(confirm("¿Borrar cliente?")){clientes.splice(i,1);localStorage.setItem("clientes_v1",JSON.stringify(clientes));renderLista()}}
-function consultar(){
-let n=document.getElementById("buscar").value.trim().toLowerCase();
-let c=clientes.find(x=>x.nombre.toLowerCase()===n);
-if(!c){document.getElementById("resultado").innerHTML="<p>No encontrado. Pedí tu paquete por WhatsApp.</p>";return}
-let r=diasRestantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
-document.getElementById("resultado").innerHTML=`<div style="margin-top:15px;border:2px solid #facc15;padding:15px;border-radius:12px">
-<h3>⚡ COMPROBANTE - ${c.nombre}</h3><p>${c.paquete}</p>
-<p>Estado: <b>${c.estado.toUpperCase()}</b></p><p>Te quedan: <b>${r} días</b></p>
-<div class="barra"><div class="relleno" style="width:${pct}%"></div></div><p>${pct.toFixed(0)}% usado</p></div>`
+function restantes(c){let f=new Date(c.fecha);f.setDate(f.getDate()+c.dias);return Math.ceil((f-new Date())/86400000)}
+function lista(){
+document.getElementById("lista").innerHTML="<table><tr><th>NOMBRE</th><th>PAQUETE</th><th>PIN</th><th>ESTADO</th><th></th></tr>"+clientes.map((c,i)=>`<tr><td>${c.nombre} ${c.apellido}</td><td>${c.paquete}</td><td>PIN: ${c.pin}</td><td><span class="${c.estado}">${c.estado.toUpperCase()}</span></td><td><button onclick="cambiar(${i})">Cambiar pago</button> <button onclick="borrar(${i})">Borrar</button></td></tr>`).join("")+"</table><p>Total Clientes: "+clientes.length+"</p>";
 }
-renderPaquetes();
+function cambiar(i){clientes[i].estado=clientes[i].estado=="pagado"?"pendiente":"pagado";localStorage.setItem("tio_clientes",JSON.stringify(clientes));lista()}
+function borrar(i){if(confirm("¿Borrar?")){clientes.splice(i,1);localStorage.setItem("tio_clientes",JSON.stringify(clientes));lista()}}
+function verPortal(){
+let pin=document.getElementById("pin").value.trim();
+let c=clientes.find(x=>String(x.pin)===pin);
+if(!c){portalResult.innerHTML="<p>PIN no encontrado en este aparato. Si sos el admin, registralo primero en el Panel.</p>";return}
+let r=restantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
+portalResult.innerHTML=`<div style="margin-top:15px"><h3>⚡ ${c.nombre} ${c.apellido}</h3><p>PAQUETE ACTIVO: <b>${c.paquete}</b></p><p>Estado: ${c.estado.toUpperCase()} | Te quedan <b>${r} días</b></p><div class="barra"><div class="relleno" style="width:${pct}%"></div></div><p>${pct.toFixed(0)}% usado • Puntaje: ${c.puntos} PTS</p><a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=Hola, soy ${c.nombre}, mi PIN es ${c.pin}, quiero recargar">RECARGAR POR WHATSAPP</a></div>`;
+}
+render();
 </script>
 </body>
 </html>
