@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paquetes de Internet ⚡</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;color:#fff}
+header{background:#020617;padding:20px;text-align:center}
+.logo{font-size:42px}
+h1{margin:5px 0;color:#facc15}
+.sub{color:#cbd5e1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;padding:20px;max-width:1000px;margin:auto}
+.card{background:#1e293b;border:2px solid #facc15;border-radius:16px;padding:20px;text-align:center}
+.precio{font-size:28px;color:#22c55e;font-weight:bold}
+.btn{display:block;background:#22c55e;color:#fff;text-decoration:none;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold}
+.btn2{display:block;background:#facc15;color:#000;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}
+.box{background:#1e293b;max-width:600px;margin:20px auto;padding:20px;border-radius:16px}
+.barra{background:#334155;height:18px;border-radius:10px;overflow:hidden}
+.relleno{background:#22c55e;height:100%}
+.pendiente{background:#f97316;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px}
+.pagado{background:#22c55e;color:#fff;padding:4px 8px;border-radius:20px;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡</div>
+<h1>PAQUETES DE INTERNET</h1>
+<p class="sub">Elegí tu paquete y solicitalo por WhatsApp</p>
+</header>
+
+<div class="grid" id="paquetes"></div>
+
+<div class="box">
+<h3>🔍 Consultá tu paquete</h3>
+<p>Escribí tu nombre tal como lo registraste:</p>
+<input id="buscar" placeholder="Tu nombre">
+<button class="btn2" onclick="consultar()">VER MI PAQUETE</button>
+<div id="resultado"></div>
+</div>
+
+<div class="box">
+<h3>🔒 Panel del administrador</h3>
+<div id="login">
+<input type="password" id="clave" placeholder="Clave del administrador">
+<button class="btn2" onclick="entrar()">ENTRAR AL PANEL</button>
+<p style="font-size:12px;color:#94a3b8">Solo el dueño puede entrar aquí</p>
+</div>
+<div id="panel" class="hidden">
+<input id="nombre" placeholder="Nombre del cliente * obligatorio">
+<select id="paqueteSel"></select>
+<label>Fecha que se le envió:</label>
+<input type="date" id="fecha">
+<select id="estado"><option value="pendiente">PENDIENTE de pago</option><option value="pagado">YA PAGÓ</option></select>
+<button class="btn2" onclick="guardar()">GUARDAR CLIENTE</button>
+<hr>
+<div id="lista"></div>
+<button class="btn2" style="background:#ef4444;color:#fff;margin-top:10px" onclick="salir()">CERRAR PANEL</button>
+</div>
+</div>
+
+<script>
+const CLAVE="admin123";
+const WHATSAPP="50246573297";
+const PAQUETES=[
+{nombre:"Básico - 1 Día",dias:1,precio:5,desc:"Ideal para probar el servicio. Internet rápido por 24 horas."},
+{nombre:"Semanal - 7 Días",dias:7,precio:25,desc:"Perfecto para la semana. Redes, videos y tareas sin corte."},
+{nombre:"Quincenal - 15 Días",dias:15,precio:45,desc:"El más vendido. 15 días de internet sin preocuparte."},
+{nombre:"Mensual - 30 Días",dias:30,precio:75,desc:"Todo el mes conectado. El mejor precio por día."}
+];
+let clientes=JSON.parse(localStorage.getItem("clientes_v1")||"[]");
+function renderPaquetes(){
+document.getElementById("paquetes").innerHTML=PAQUETES.map(p=>`
+<div class="card"><h3>${p.nombre}</h3><div class="precio">Q${p.precio}</div><p>${p.desc}</p>
+<a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero solicitar el '+p.nombre+' de Q'+p.precio)}">SOLICITAR PAQUETE POR WHATSAPP</a></div>`).join("");
+document.getElementById("paqueteSel").innerHTML=PAQUETES.map((p,i)=>`<option value="${i}">${p.nombre} - Q${p.precio}</option>`).join("");
+document.getElementById("fecha").value=new Date().toISOString().slice(0,10);
+}
+function entrar(){if(document.getElementById("clave").value===CLAVE){document.getElementById("login").classList.add("hidden");document.getElementById("panel").classList.remove("hidden");renderLista()}else alert("Clave incorrecta")}
+function salir(){location.reload()}
+function guardar(){
+let n=document.getElementById("nombre").value.trim();
+if(!n){alert("El nombre es obligatorio");return}
+let p=PAQUETES[+document.getElementById("paqueteSel").value];
+clientes.push({nombre:n,paquete:p.nombre,dias:p.dias,fecha:document.getElementById("fecha").value,estado:document.getElementById("estado").value});
+localStorage.setItem("clientes_v1",JSON.stringify(clientes));
+document.getElementById("nombre").value="";renderLista();alert("Cliente guardado");
+}
+function diasRestantes(c){let fin=new Date(c.fecha);fin.setDate(fin.getDate()+c.dias);let hoy=new Date();return Math.ceil((fin-hoy)/86400000)}
+function renderLista(){
+document.getElementById("lista").innerHTML=clientes.map((c,i)=>{let r=diasRestantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
+return `<div style="border:1px solid #475569;border-radius:12px;padding:12px;margin:10px 0">
+<b>${c.nombre}</b> <span class="${c.estado}">${c.estado.toUpperCase()}</span><br>
+${c.paquete} | Vence en ${r} días<br>
+<div class="barra"><div class="relleno" style="width:${pct}%"></div></div>
+<button onclick="cambiar(${i})" style="margin-top:8px;padding:8px;border-radius:8px;border:none;cursor:pointer">Cambiar a ${c.estado=='pagado'?'PENDIENTE':'PAGADO'}</button>
+<button onclick="borrar(${i})" style="padding:8px;border-radius:8px;border:none;background:#ef4444;color:#fff;cursor:pointer">Borrar</button>
+</div>`}).join("")||"<p>Aún no hay clientes registrados</p>"}
+function cambiar(i){clientes[i].estado=clientes[i].estado=='pagado'?'pendiente':'pagado';localStorage.setItem("clientes_v1",JSON.stringify(clientes));renderLista()}
+function borrar(i){if(confirm("¿Borrar cliente?")){clientes.splice(i,1);localStorage.setItem("clientes_v1",JSON.stringify(clientes));renderLista()}}
+function consultar(){
+let n=document.getElementById("buscar").value.trim().toLowerCase();
+let c=clientes.find(x=>x.nombre.toLowerCase()===n);
+if(!c){document.getElementById("resultado").innerHTML="<p>No encontrado. Pedí tu paquete por WhatsApp.</p>";return}
+let r=diasRestantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
+document.getElementById("resultado").innerHTML=`<div style="margin-top:15px;border:2px solid #facc15;padding:15px;border-radius:12px">
+<h3>⚡ COMPROBANTE - ${c.nombre}</h3><p>${c.paquete}</p>
+<p>Estado: <b>${c.estado.toUpperCase()}</b></p><p>Te quedan: <b>${r} días</b></p>
+<div class="barra"><div class="relleno" style="width:${pct}%"></div></div><p>${pct.toFixed(0)}% usado</p></div>`
+}
+renderPaquetes();
+</script>
+</body>
+</html>
