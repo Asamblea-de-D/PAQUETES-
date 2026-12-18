@@ -1,147 +1,103 @@
-   <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PAQUETIGO - Recargas Tigo</title>
+<title>PAQUETIGO</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#010b03;color:#eaffef}
 @keyframes rgbFrame{0%{border-color:#ffee00;box-shadow:0 0 30px #ffee00}33%{border-color:#ff5722;box-shadow:0 0 30px #ff5722}66%{border-color:#ff1744;box-shadow:0 0 30px #ff1744}100%{border-color:#ffee00;box-shadow:0 0 30px #ffee00}}
-.topbar{background:#000;border-bottom:2px solid #00ff41;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+@keyframes parpadeo{0%,100%{opacity:1}50%{opacity:.3}}
+.topbar{background:#000;border-bottom:2px solid #00ff41;padding:12px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .logo{font-size:26px;font-weight:900;color:#00ff41}.logo span{color:#fff}
-.menu{display:flex;gap:8px;flex-wrap:wrap}
-.menu button{background:transparent;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:bold}
-.menu button:hover{background:#00ff41;color:#000}
+.menu{display:flex;gap:8px;flex-wrap:wrap}.menu button{background:transparent;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:bold}
 .hero{border:4px solid #ffee00;animation:rgbFrame 2s infinite linear;margin:14px;padding:22px;text-align:center;border-radius:18px;background:radial-gradient(circle,#062b10,#000)}
-.hero h1{font-size:38px;color:#00ff41;text-shadow:0 0 18px #00ff41}
-.hero p{color:#ffee00;margin-top:6px}
-.wrap{max-width:1150px;margin:auto;padding:14px}
-h2{color:#00ff41;margin:14px 0;text-shadow:0 0 10px #00ff41}
+.hero h1{font-size:38px;color:#00ff41;text-shadow:0 0 18px #00ff41}.hero p{color:#ffee00}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+h2{color:#00ff41;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{border:2px solid #00ff41;border-radius:16px;padding:18px;background:linear-gradient(180deg,#031a08,#000);text-align:center;box-shadow:0 0 16px #00ff4155}
-.card h3{font-size:22px}
-.price{font-size:36px;color:#fff;margin:10px 0}
-.pill{display:inline-block;background:#00ff41;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;margin:6px}
-.btn{display:inline-block;background:#00ff41;color:#000;border:none;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:10px}
+.card{border:2px solid #00ff41;border-radius:16px;padding:18px;background:linear-gradient(180deg,#031a08,#000);text-align:center}
+.btn{display:inline-block;background:#00ff41;color:#000;border:none;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:10px;width:100%}
 .btn2{background:transparent;color:#00ff41;border:2px solid #00ff41;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
 input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #00ff41;background:#000;color:#fff}
 label{color:#00ff41;font-weight:bold}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #00ff4155;padding:9px;text-align:left}
-th{background:#00ff41;color:#000}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #00ff4155;padding:9px}th{background:#00ff41;color:#000}
 .hidden{display:none}
-.panel{display:grid;grid-template-columns:360px 1fr;gap:16px}
-@media(max-width:800px){.panel{grid-template-columns:1fr}}
-.dias{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-.dias button{background:#000;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer}
-.dias button.sel{background:#00ff41;color:#000;font-weight:bold}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;text-align:center}
-.stat{border:1px solid #00ff41;border-radius:12px;padding:14px}
-.stat b{font-size:26px;color:#00ff41}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.day{border:1px solid #00ff41;padding:10px;text-align:center;border-radius:8px}
-.activeDay{background:#00ff41;color:#000;font-weight:bold}
-.expireDay{background:#ff1744;color:#fff;font-weight:bold}
-.portal{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
-@media(max-width:800px){.portal{grid-template-columns:1fr}}
-.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:14px 18px;border-radius:30px;font-weight:bold;text-decoration:none;box-shadow:0 0 18px #25d366}
+.panel{display:grid;grid-template-columns:360px 1fr;gap:16px}@media(max-width:800px){.panel{grid-template-columns:1fr}}
+.dias{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.dias button{background:#000;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer}.dias button.sel{background:#00ff41;color:#000;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;text-align:center}.stat{border:1px solid #00ff41;border-radius:12px;padding:14px}.stat b{font-size:26px;color:#00ff41}
+.alert-ok{background:#00ff41;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.alert-warn{background:#ffee00;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.alert-danger{background:#ff1744;color:#fff;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px;animation:parpadeo 1s infinite}
+/* PORTAL COMO FOTO 1 */
+.hola{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
+.hola h2{margin:0;font-size:28px}.pts{border:2px solid #00ff41;border-radius:12px;padding:8px 14px;color:#00ff41;font-weight:900}
+.paqueteActivo{border:2px solid #00ff41;border-radius:18px;padding:18px;background:linear-gradient(135deg,#021207,#000);box-shadow:0 0 20px #00ff4144;text-align:left}
+.badgeAct{display:inline-block;background:#00ff4133;border:1px solid #00ff41;color:#00ff41;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.bigPaq{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.bigPaq .diasTxt{font-size:34px;font-weight:900}.bigPaq .gbTxt{font-size:42px;color:#00ff41;font-weight:900}
+.precioBig{font-size:34px;font-weight:900;text-align:right}
+.timerBoxes{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.tbox{border:2px solid #00ff41;border-radius:12px;padding:10px 6px;min-width:64px;text-align:center;background:#000}
+.tbox b{font-size:28px;color:#00ff41;display:block}.tbox small{color:#aaa}
+.barra{height:12px;border-radius:10px;background:linear-gradient(90deg,#00ff41,#ffee00,#ff5722,#ff1744);position:relative;margin:10px 0}
+.barra:after{content:"";position:absolute;left:60%;top:-4px;width:20px;height:20px;background:#fff;border-radius:50%;border:3px solid #00ff41}
+.hist{border:1px solid #00ff4155;border-radius:14px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#000}
+.btnComp{border:2px solid #00ff41;color:#00ff41;background:transparent;padding:12px;border-radius:12px;font-weight:900;width:100%;cursor:pointer;margin-top:8px}
+/* COMPROBANTE COMO FOTO 2 */
+#modalComp{display:none;position:fixed;inset:0;background:#000000dd;z-index:99;overflow:auto;padding:16px}
+.comprobante{max-width:480px;margin:auto;border:3px solid #00ff41;animation:rgbFrame 2s infinite linear;border-radius:20px;padding:20px;background:#000;text-align:center}
+.comprobante h1{font-size:32px;font-style:italic}.comprobante h1 span{color:#00ff41}
+.fila{display:flex;justify-content:space-between;border:1px solid #00ff4155;border-radius:12px;padding:12px;margin:10px 0;text-align:left}
+.fila small{color:#aaa;display:block}
+.qr{border:2px solid #00ff41;border-radius:12px;padding:16px;font-size:52px}
+.bottomNav{display:flex;justify-content:space-around;border-top:1px solid #00ff41;padding:12px;background:#000;margin-top:20px;color:#00ff41;font-weight:bold;text-align:center}
 </style>
 </head>
 <body>
-<div class="topbar">
-<div class="logo">⚡ PAQUE<span>TIGO</span></div>
-<div class="menu">
-<button onclick="show('inicio')">INICIO</button>
-<button onclick="show('paquetes')">PAQUETES</button>
-<button onclick="adminLogin()">PANEL ADMIN 🔒</button>
-<button onclick="show('portal')">PORTAL CLIENTE (PIN)</button>
-</div>
-</div>
-
-<div class="hero">
-<h1>RECARGAS TIGO</h1>
-<p>Internet rápido • Sin contrato • Activación inmediata</p>
-</div>
-
+<div class="topbar"><div class="logo">⚡ PAQUE<span>TIGO</span></div><div class="menu"><button onclick="show('inicio')">INICIO</button><button onclick="show('paquetes')">PAQUETES</button><button onclick="adminLogin()">PANEL ADMIN 🔒</button><button onclick="show('portal')">PORTAL CLIENTE (PIN)</button></div></div>
+<div class="hero"><h1>RECARGAS TIGO</h1><p>Internet rápido • Activación inmediata</p></div>
 <div class="wrap">
-<div id="inicio">
-<h2>🔥 PAQUETES DESTACADOS</h2>
-<div class="grid" id="homePackages"></div>
+<div id="inicio"><h2>🔥 PAQUETES DESTACADOS</h2><div class="grid" id="homePackages"></div></div>
+<div id="paquetes" class="hidden"><h2>📦 PAQUETES</h2><div class="grid" id="listPackages"></div></div>
+<div id="portal" class="hidden"><input id="pinInput" placeholder="Ingresá tu PIN de 4 dígitos"><button class="btn" onclick="loginClient()">ENTRAR A MI PERFIL</button><div id="clientProfile"></div></div>
+<div id="admin" class="hidden"><h2>🛡️ PANEL ADMIN</h2><div class="panel">
+<div class="card" style="text-align:left"><h3 style="text-align:center">➕ Nuevo Cliente</h3><label>Nombre</label><input id="nombre"><label>Apellido</label><input id="apellido"><label>Teléfono</label><input id="telefono"><label>Paquete</label><select id="paquete"><option>7 Días 5GB - Q35</option><option>1GB - Q10</option><option>8GB - Q65</option><option>20GB GAMER - Q150</option><option>PAQUETIGO 8GB - Q75</option></select><label>Duración</label><div class="dias" id="diasBtns"><button onclick="setDias(1,this)">1 día</button><button onclick="setDias(2,this)">2 días</button><button onclick="setDias(3,this)">3 días</button><button onclick="setDias(7,this)">7 días</button><button onclick="setDias(15,this)">15 días</button><button class="sel" onclick="setDias(30,this)">30 días</button></div><label>Puntaje PTS</label><input id="puntaje" type="number" value="35"><button class="btn" onclick="addClient()">AGREGAR CLIENTE</button><p id="msg" style="color:#ffee00;text-align:center;margin-top:10px"></p></div>
+<div class="card" style="text-align:left"><h3>📋 Clientes</h3><div style="overflow:auto"><table><tr><th>Cliente</th><th>Tel</th><th>Paquete</th><th>PIN</th><th>Estado</th><th>Alerta</th></tr><tbody id="tbody"></tbody></table></div><div class="stats"><div class="stat">Total<br><b id="stTotal">0</b></div><div class="stat">Vence hoy<br><b id="stHoy" style="color:#ff1744">0</b></div><div class="stat">Activos<br><b id="stActivos">0</b></div></div></div>
+</div><div id="calendarAdmin"></div></div>
 </div>
 
-<div id="paquetes" class="hidden">
-<h2>📦 NUESTROS PAQUETES</h2>
-<div class="grid" id="listPackages"></div>
-</div>
-
-<div id="portal" class="hidden">
-<h2>👤 PORTAL CLIENTE</h2>
-<input id="pinInput" placeholder="Ingresá tu PIN de 4 dígitos">
-<button class="btn" onclick="loginClient()">ENTRAR A MI PERFIL</button>
-<div id="clientProfile"></div>
-</div>
-
-<div id="admin" class="hidden">
-<h2>🛡️ PANEL DE ADMINISTRADOR</h2>
-<div class="panel">
-<div class="card" style="text-align:left">
-<h3 style="text-align:center">➕ Registrar Nuevo Cliente</h3>
-<label>Nombre</label><input id="nombre" placeholder="Nombre">
-<label>Apellido</label><input id="apellido" placeholder="Apellido">
-<label>Teléfono</label><input id="telefono" placeholder="Ej: 5555-5555">
-<label>Paquete</label>
-<select id="paquete">
-<option>1GB - Q10</option><option>5GB - Q35</option><option>8GB - Q65</option><option>20GB GAMER - Q150</option><option>PAQUETIGO 8GB - Q75</option><option>ILIMITADO NOCTURNO - Q70</option>
-</select>
-<label>Duración del paquete</label>
-<div class="dias" id="diasBtns">
-<button onclick="setDias(1,this)">1 día</button><button onclick="setDias(2,this)">2 días</button><button onclick="setDias(3,this)">3 días</button><button onclick="setDias(7,this)">7 días</button><button onclick="setDias(15,this)">15 días</button><button class="sel" onclick="setDias(30,this)">30 días</button>
-</div>
-<label>Puntaje del cliente</label><input id="puntaje" type="number" value="5">
-<button class="btn" style="width:100%" onclick="addClient()">AGREGAR CLIENTE</button>
-<p id="msg" style="margin-top:10px;color:#ffee00;text-align:center"></p>
-</div>
-
-<div class="card" style="text-align:left">
-<h3>📋 Tabla Maestra de Clientes Registrados</h3>
-<div style="overflow:auto;margin-top:10px">
-<table><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Paquete</th><th>Días</th><th>PIN</th><th>Estado</th><th>Calendario</th></tr>
-<tbody id="tbody"></tbody></table>
-</div>
-<div class="stats">
-<div class="stat">Total clientes<br><b id="stTotal">0</b></div>
-<div class="stat">Recargas hoy<br><b id="stHoy">0</b></div>
-<div class="stat">Activos<br><b id="stActivos">0</b></div>
-</div>
-</div>
-</div>
-<div id="calendarAdmin"></div>
-</div>
-</div>
-
-<a class="wa" target="_blank" href="https://wa.me/50246573297">💬 WhatsApp</a>
+<div id="modalComp"><div class="comprobante" id="compContent"></div><button class="btn" onclick="document.getElementById('modalComp').style.display='none'">CERRAR ✖</button></div>
 
 <script>
 const firebaseConfig={apiKey:"AIzaSyDhNjOydth7mhGlbZLgtNkeEpaWzZ1pnHc",authDomain:"paquetes-a9481.firebaseapp.com",projectId:"paquetes-a9481",storageBucket:"paquetes-a9481.firebasestorage.app",messagingSenderId:"294348368928",appId:"1:294348368928:web:de59f3ff3b631e213b6045"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();
-let clientes=[];let diasSel=30;
-let packages=[{name:"1GB",price:10,days:1,desc:"Para probar"},{name:"5GB",price:35,days:7,desc:"Semana completa"},{name:"8GB",price:65,days:15,desc:"Quincena"},{name:"20GB GAMER",price:150,days:30,desc:"⭐ El favorito"},{name:"PAQUETIGO 8GB",price:75,days:30,desc:"Mejor precio"},{name:"ILIMITADO NOCTURNO",price:70,days:30,desc:"10pm a 5am"}];
-function renderPackages(){let h=packages.map(p=>`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Q${p.price}</div><span class="pill">${p.days} día(s)</span><br><a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola quiero ${p.name} Q${p.price}">SOLICITAR PAQUETE POR WHATSAPP</a></div>`).join("");homePackages.innerHTML=h;listPackages.innerHTML=h;}
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore();let clientes=[],diasSel=30,timerInt=null,clienteActual=null;
+let packages=[{name:"7 Días 5GB",price:35,days:7},{name:"1GB",price:10,days:1},{name:"8GB",price:65,days:15},{name:"20GB GAMER",price:150,days:30},{name:"PAQUETIGO 8GB",price:75,days:30}];
+function renderPackages(){let h=packages.map(p=>`<div class="card"><h3>${p.name}</h3><div style="font-size:34px">Q${p.price}</div><p>${p.days} días</p><a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola quiero ${p.name}">SOLICITAR POR WHATSAPP</a></div>`).join("");homePackages.innerHTML=h;listPackages.innerHTML=h}
 function show(id){["inicio","paquetes","portal","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
-function adminLogin(){if(prompt("Solo administrador: ")==="sofonias"){show("admin");load()}else alert("Clave incorrecta")}
-function setDias(d,btn){diasSel=d;document.querySelectorAll("#diasBtns button").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel")}
+function adminLogin(){if(prompt("ACCESO SOLO PARA EL ADMINISTRADOR: ")==="t900"){show("admin");load()}else alert("Incorrecta")}
+function setDias(d,b){diasSel=d;document.querySelectorAll("#diasBtns button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
 function load(){db.collection("clientes").onSnapshot(s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()}));renderTable()})}
-async function addClient(){let pin=Math.floor(1000+Math.random()*9000).toString();msg.innerText="Guardando...";await db.collection("clientes").add({nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:diasSel,puntaje:puntaje.value,pin:pin,estado:"PENDIENTE",fecha:new Date().toISOString()});msg.innerText="✅ Guardado. PIN: "+pin;}
-function renderTable(){tbody.innerHTML=clientes.map((c,i)=>`<tr><td>${i+1}</td><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete}</td><td>${c.dias} días</td><td><b>${c.pin}</b></td><td><select onchange="changeState('${c.id}',this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td><td><button class="btn2" onclick="showCal('${c.id}','calendarAdmin')">📅 VER</button></td></tr>`).join("");stTotal.innerText=clientes.length;stActivos.innerText=clientes.filter(x=>x.estado!="PENDIENTE").length;stHoy.innerText=clientes.length;}
+function getInfo(c){let fin=new Date(c.fecha);fin.setDate(fin.getDate()+c.dias);let diff=fin-new Date();let d=Math.max(0,Math.floor(diff/86400000)),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);let cls=diff<0?"alert-danger":diff<86400000?"alert-danger":diff<172800000?"alert-warn":"alert-ok";let label=diff<0?"❌ VENCIDO":diff<86400000?"🚨 VENCE HOY":diff<172800000?"⚠️ Queda 1 día":"✅ Activo";return{fin,diff,d,h,m,s,cls,label}}
+async function addClient(){let pin=Math.floor(1000+Math.random()*9000).toString();await db.collection("clientes").add({nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:diasSel,puntaje:puntaje.value,pin,estado:"PENDIENTE",fecha:new Date().toISOString()});msg.innerText="✅ PIN: "+pin}
+function renderTable(){tbody.innerHTML=clientes.map(c=>{let i=getInfo(c);return `<tr><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete}</td><td><b>${c.pin}</b></td><td><select onchange="changeState('${c.id}',this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td><td><span class="${i.cls}">${i.label}</span><br>${i.d}d ${i.h}h ${i.m}m</td></tr>`}).join("");stTotal.innerText=clientes.length;stActivos.innerText=clientes.filter(x=>x.estado!="PENDIENTE").length;stHoy.innerText=clientes.filter(x=>getInfo(x).diff<86400000&&getInfo(x).diff>=0).length}
 async function changeState(id,v){await db.collection("clientes").doc(id).update({estado:v,fecha:new Date().toISOString()})}
-function calendarHTML(c){let s=new Date(c.fecha);let days=[];for(let d=0;d<c.dias;d++){let dt=new Date(s);dt.setDate(s.getDate()+d);days.push(dt)}return `<div class="card"><h3>📅 Calendario futurista de ${c.nombre} ${c.apellido}</h3><p>Inicio: ${s.toLocaleDateString()} | Vence: ${days[days.length-1]?.toLocaleDateString()}</p><div class="cal">${days.map((dt,i)=>`<div class="day ${i==days.length-1?"expireDay":"activeDay"}">${dt.getDate()}<br><small>${dt.toLocaleString('es',{month:'short'})}</small></div>`).join("")}</div></div>`;}
-function showCal(id,t){document.getElementById(t).innerHTML=calendarHTML(clientes.find(x=>x.id==id))}
-async function loginClient(){let snap=await db.collection("clientes").where("pin","==",pinInput.value.trim()).get();if(snap.empty){alert("PIN no encontrado");return}let c={id:snap.docs[0].id,...snap.docs[0].data()};clientProfile.innerHTML=`<div class="portal" style="margin-top:14px"><div class="card"><h3>👤 Mi Perfil</h3><p style="font-size:20px;margin:10px">${c.nombre} ${c.apellido}</p><p>📱 ${c.tel}</p><p>📦 ${c.paquete}</p><p>Estado: <b>${c.estado}</b></p><p>⭐ Puntaje: ${c.puntaje}</p></div><div class="card"><h3>📋 Mi Paquete Activo</h3><p style="margin:10px">${c.paquete} por ${c.dias} días</p><p>Te queda ver tu calendario abajo ↓</p></div></div>`+calendarHTML(c);}
+function verComprobante(c){let i=getInfo(c);let precio=(c.paquete.match(/Q(\d+)/)||[0,35])[1];let folio="TIG-2026-"+Math.floor(100000+Math.random()*899999);compContent.innerHTML=`<div style="color:#00ff41;font-weight:900">tigo | RECARGAS GUATEMALA ⚡</div><h1>COMPROBANTE<br><span>DE RECARGA</span></h1><p>✓ RECARGA EXITOSA • ¡LISTO PARA JUGAR! ✓</p><div class="fila"><span>✅ <b>RECARGA COMPLETADA</b></span><span>FOLIO<br>${folio}</span></div><div class="fila"><span>👤 <small>Cliente</small><b>${c.nombre} ${c.apellido}</b></span></div><div class="fila"><span>📱 <small>Teléfono</small><b>${c.tel}</b></span><span>📶 Tigo</span></div><div class="fila"><span>🎁 <small>Paquete</small><b>${c.paquete}</b></span><b style="color:#00ff41;font-size:24px">Q${precio}</b></div><div class="fila"><span>📞 <small>Beneficios</small>Llamadas ilimitadas a Tigo +100 min</span></div><div class="fila"><span>📅 <small>Vigencia</small><b>${c.dias} días</b></span><span>Vence<br>${i.fin.toLocaleDateString()}</span></div><div class="fila"><span>✈️ <small>Fecha de envío</small>${new Date(c.fecha).toLocaleString()}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="qr">▦<div style="font-size:12px">ESCANEA PARA VERIFICAR</div></div><div class="qr">⭐<div>Puntos ganados</div><b style="color:#00ff41;font-size:28px">+${c.puntaje||precio} PTS</b><div style="font-size:12px">¡SIGUE SUMANDO!</div></div></div><button class="btn" onclick="window.print()">⬇ DESCARGAR COMPROBANTE</button><a class="btn" target="_blank" href="https://wa.me/?text=Mi comprobante PAQUETIGO ${c.paquete} folio ${folio}">💬 ENVIAR POR WHATSAPP</a><p style="font-size:12px;margin-top:10px">paquetigo2026.github.io • Recarga vía web</p>`;document.getElementById('modalComp').style.display='block'}
+async function loginClient(){let snap=await db.collection("clientes").where("pin","==",pinInput.value.trim()).get();if(snap.empty){alert("PIN no encontrado");return}let c={id:snap.docs[0].id,...snap.docs[0].data()};clienteActual=c;let i=getInfo(c);let precio=(c.paquete.match(/Q(\d+)/)||[0,35])[1];let gb=(c.paquete.match(/(\d+)GB/)||[0,5])[1];let totalMs=c.dias*86400000;let usadoPct=Math.min(100,Math.max(0,((totalMs-i.diff)/totalMs*100)));let usados=(gb*usadoPct/100).toFixed(1);let quedan=(gb-usados).toFixed(1);
+clientProfile.innerHTML=`<div class="hola"><div><h2>Hola <span style="color:#00ff41">${c.nombre}</span></h2><p>Bienvenido de nuevo 👋</p></div><div class="pts">🏆 ${c.puntaje||precio} PTS</div></div>
+<div class="paqueteActivo"><span class="badgeAct">● PAQUETE ACTIVO</span><span class="${i.cls}" style="float:right">${i.label}</span>
+<div class="bigPaq"><div><div class="diasTxt">${c.dias} Días</div><div class="gbTxt">${gb}GB</div><p>📦 Plan de ${c.dias} días<br>${gb}GB de datos</p></div><div><div style="font-size:50px">⚡</div><div class="precioBig">Q${precio}</div><p>/ ${c.dias} días</p></div></div>
+<p>🕒 Tiempo restante <span style="float:right">Vence: ${i.fin.toLocaleString()}</span></p>
+<div class="timerBoxes"><div class="tbox"><b id="td">${i.d}</b><small>DÍAS</small></div>:<div class="tbox"><b id="th">${i.h}</b><small>HORAS</small></div>:<div class="tbox"><b id="tm">${i.m}</b><small>MIN</small></div>:<div class="tbox"><b id="ts">${i.s}</b><small>SEG</small></div></div>
+<p>Uso de datos <span style="float:right">${quedan} GB restantes ${Math.round(100-usadoPct)}%</span><br><small>${usados} GB usados</small></p><div class="barra"></div><small>0 GB &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${gb} GB</small></div>
+<h3 style="color:#00ff41;margin:18px 0">🕒 Historial <span style="float:right;font-size:14px">Ver todo ›</span></h3>
+<div class="hist"><span>📦 <b>Paquete ${c.dias} Días ${gb}GB</b><br><small>${new Date(c.fecha).toLocaleString()}</small></span><span style="text-align:right"><b style="color:#00ff41">Q${precio}</b><br><span class="${i.cls}">${c.estado}</span></span></div>
+<button class="btnComp" onclick="verComprobante(clienteActual)">👁 VER COMPROBANTE ›</button>
+<a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola soy ${c.nombre} necesito soporte">💬 Soporte por WhatsApp</a>
+<div class="bottomNav"><span>🏠<br>Inicio</span><span>📊<br>Datos</span><span>📋<br>Historial</span><span>👤<br>Perfil</span></div>`;
+clearInterval(timerInt);timerInt=setInterval(()=>{let n=getInfo(c);if(document.getElementById('td')){td.innerText=n.d;th.innerText=n.h;tm.innerText=n.m;ts.innerText=n.s}},1000)}
 renderPackages();
-</script>
-</body>
-</html>
+</script></body></html>
