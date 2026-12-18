@@ -122,7 +122,7 @@ th{background:#00ff41;color:#000}
 </div>
 </div>
 
-<a class="wa" target="_blank" href="https://wa.me/50200000000">💬 WhatsApp</a>
+<a class="wa" target="_blank" href="https://wa.me/50246573297">💬 WhatsApp</a>
 
 <script>
 const firebaseConfig={apiKey:"AIzaSyDhNjOydth7mhGlbZLgtNkeEpaWzZ1pnHc",authDomain:"paquetes-a9481.firebaseapp.com",projectId:"paquetes-a9481",storageBucket:"paquetes-a9481.firebasestorage.app",messagingSenderId:"294348368928",appId:"1:294348368928:web:de59f3ff3b631e213b6045"};
@@ -132,7 +132,7 @@ let clientes=[];let diasSel=30;
 let packages=[{name:"1GB",price:10,days:1,desc:"Para probar"},{name:"5GB",price:35,days:7,desc:"Semana completa"},{name:"8GB",price:65,days:15,desc:"Quincena"},{name:"20GB GAMER",price:150,days:30,desc:"⭐ El favorito"},{name:"PAQUETIGO 8GB",price:75,days:30,desc:"Mejor precio"},{name:"ILIMITADO NOCTURNO",price:70,days:30,desc:"10pm a 5am"}];
 function renderPackages(){let h=packages.map(p=>`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Q${p.price}</div><span class="pill">${p.days} día(s)</span><br><a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola quiero ${p.name} Q${p.price}">SOLICITAR PAQUETE POR WHATSAPP</a></div>`).join("");homePackages.innerHTML=h;listPackages.innerHTML=h;}
 function show(id){["inicio","paquetes","portal","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
-function adminLogin(){if(prompt("Clave administrador: 1234")==="1234"){show("admin");load()}else alert("Clave incorrecta")}
+function adminLogin(){if(prompt("Clave administrador: sofonias")==="sofonias"){show("admin");load()}else alert("Clave incorrecta")}
 function setDias(d,btn){diasSel=d;document.querySelectorAll("#diasBtns button").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel")}
 function load(){db.collection("clientes").onSnapshot(s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()}));renderTable()})}
 async function addClient(){let pin=Math.floor(1000+Math.random()*9000).toString();msg.innerText="Guardando...";await db.collection("clientes").add({nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:diasSel,puntaje:puntaje.value,pin:pin,estado:"PENDIENTE",fecha:new Date().toISOString()});msg.innerText="✅ Guardado. PIN: "+pin;}
