@@ -1,161 +1,146 @@
-  <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PAQUETIGO - Recargas Tigo</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#021207;color:#d8ffe2}
-@keyframes rgbFrame{
-0%{border-color:#ffee00;box-shadow:0 0 25px #ffee00}
-33%{border-color:#ff5722;box-shadow:0 0 25px #ff5722}
-66%{border-color:#ff1744;box-shadow:0 0 25px #ff1744}
-100%{border-color:#ffee00;box-shadow:0 0 25px #ffee00}
-}
-.top{border:4px solid #ffee00;animation:rgbFrame 2s infinite linear;text-align:center;padding:18px;margin:12px;border-radius:16px;background:#000}
-.top h1{color:#00ff41;font-size:34px;letter-spacing:2px;text-shadow:0 0 15px #00ff41}
-.top p{color:#ffee00}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
-nav button,.btn{background:#001f0a;color:#00ff41;border:2px solid #00ff41;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
-nav button:hover,.btn:hover{background:#00ff41;color:#000}
-.wrap{max-width:1100px;margin:auto;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
-.card{border:2px solid #00ff41;border-radius:14px;padding:16px;background:#031a08;text-align:center;box-shadow:0 0 12px #00ff4188}
-.card h3{color:#00ff41}
-.price{font-size:28px;color:#fff;margin:10px}
-input,select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #00ff41;background:#000;color:#fff}
+body{background:#010b03;color:#eaffef}
+@keyframes rgbFrame{0%{border-color:#ffee00;box-shadow:0 0 30px #ffee00}33%{border-color:#ff5722;box-shadow:0 0 30px #ff5722}66%{border-color:#ff1744;box-shadow:0 0 30px #ff1744}100%{border-color:#ffee00;box-shadow:0 0 30px #ffee00}}
+.topbar{background:#000;border-bottom:2px solid #00ff41;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;color:#00ff41}.logo span{color:#fff}
+.menu{display:flex;gap:8px;flex-wrap:wrap}
+.menu button{background:transparent;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:bold}
+.menu button:hover{background:#00ff41;color:#000}
+.hero{border:4px solid #ffee00;animation:rgbFrame 2s infinite linear;margin:14px;padding:22px;text-align:center;border-radius:18px;background:radial-gradient(circle,#062b10,#000)}
+.hero h1{font-size:38px;color:#00ff41;text-shadow:0 0 18px #00ff41}
+.hero p{color:#ffee00;margin-top:6px}
+.wrap{max-width:1150px;margin:auto;padding:14px}
+h2{color:#00ff41;margin:14px 0;text-shadow:0 0 10px #00ff41}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{border:2px solid #00ff41;border-radius:16px;padding:18px;background:linear-gradient(180deg,#031a08,#000);text-align:center;box-shadow:0 0 16px #00ff4155}
+.card h3{font-size:22px}
+.price{font-size:36px;color:#fff;margin:10px 0}
+.pill{display:inline-block;background:#00ff41;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;margin:6px}
+.btn{display:inline-block;background:#00ff41;color:#000;border:none;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn2{background:transparent;color:#00ff41;border:2px solid #00ff41;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #00ff41;background:#000;color:#fff}
+label{color:#00ff41;font-weight:bold}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #00ff41;padding:8px;text-align:left}
+th,td{border:1px solid #00ff4155;padding:9px;text-align:left}
 th{background:#00ff41;color:#000}
 .hidden{display:none}
-.panel{display:grid;grid-template-columns:1fr 2fr;gap:14px}
-@media(max-width:700px){.panel{grid-template-columns:1fr}}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.panel{display:grid;grid-template-columns:360px 1fr;gap:16px}
+@media(max-width:800px){.panel{grid-template-columns:1fr}}
+.dias{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.dias button{background:#000;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer}
+.dias button.sel{background:#00ff41;color:#000;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;text-align:center}
+.stat{border:1px solid #00ff41;border-radius:12px;padding:14px}
+.stat b{font-size:26px;color:#00ff41}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
 .day{border:1px solid #00ff41;padding:10px;text-align:center;border-radius:8px}
 .activeDay{background:#00ff41;color:#000;font-weight:bold}
 .expireDay{background:#ff1744;color:#fff;font-weight:bold}
+.portal{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+@media(max-width:800px){.portal{grid-template-columns:1fr}}
+.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:14px 18px;border-radius:30px;font-weight:bold;text-decoration:none;box-shadow:0 0 18px #25d366}
 </style>
 </head>
 <body>
-
-<div class="top">
-<h1>⚡ RECARGAS TIGO ⚡</h1>
-<p>PAQUETIGO • Internet rápido • Activación inmediata</p>
-</div>
-
-<nav>
+<div class="topbar">
+<div class="logo">⚡ PAQUE<span>TIGO</span></div>
+<div class="menu">
 <button onclick="show('inicio')">INICIO</button>
 <button onclick="show('paquetes')">PAQUETES</button>
 <button onclick="adminLogin()">PANEL ADMIN 🔒</button>
 <button onclick="show('portal')">PORTAL CLIENTE (PIN)</button>
-</nav>
+</div>
+</div>
+
+<div class="hero">
+<h1>RECARGAS TIGO</h1>
+<p>Internet rápido • Sin contrato • Activación inmediata</p>
+</div>
 
 <div class="wrap">
-
 <div id="inicio">
-<h2 style="color:#00ff41;text-align:center">BIENVENIDO A PAQUETIGO</h2>
-<p style="text-align:center;margin:10px">Elegí tu paquete y solicitalo por WhatsApp. Tu calendario se activa al pagar.</p>
+<h2>🔥 PAQUETES DESTACADOS</h2>
 <div class="grid" id="homePackages"></div>
 </div>
 
 <div id="paquetes" class="hidden">
-<h2 style="color:#00ff41">NUESTROS PAQUETES</h2>
+<h2>📦 NUESTROS PAQUETES</h2>
 <div class="grid" id="listPackages"></div>
 </div>
 
 <div id="portal" class="hidden">
-<h2 style="color:#00ff41">PORTAL CLIENTE</h2>
-<p>Ingresá tu PIN de 4 dígitos</p>
-<input id="pinInput" placeholder="Ejemplo: 1234">
+<h2>👤 PORTAL CLIENTE</h2>
+<input id="pinInput" placeholder="Ingresá tu PIN de 4 dígitos">
 <button class="btn" onclick="loginClient()">ENTRAR A MI PERFIL</button>
 <div id="clientProfile"></div>
 </div>
 
 <div id="admin" class="hidden">
-<h2 style="color:#00ff41">PANEL DE ADMINISTRADOR</h2>
+<h2>🛡️ PANEL DE ADMINISTRADOR</h2>
 <div class="panel">
-<div class="card">
-<h3>Registrar Nuevo Cliente</h3>
-<input id="nombre" placeholder="Nombre">
-<input id="apellido" placeholder="Apellido">
-<input id="telefono" placeholder="Teléfono 8 dígitos">
+<div class="card" style="text-align:left">
+<h3 style="text-align:center">➕ Registrar Nuevo Cliente</h3>
+<label>Nombre</label><input id="nombre" placeholder="Nombre">
+<label>Apellido</label><input id="apellido" placeholder="Apellido">
+<label>Teléfono</label><input id="telefono" placeholder="Ej: 5555-5555">
+<label>Paquete</label>
 <select id="paquete">
-<option>1GB - Q10</option><option>2GB - Q20</option><option>3GB - Q30</option>
-<option>5GB - Q35</option><option>8GB - Q65</option><option>20GB - Q150</option>
-<option>PAQUETIGO 8GB - Q75</option>
+<option>1GB - Q10</option><option>5GB - Q35</option><option>8GB - Q65</option><option>20GB GAMER - Q150</option><option>PAQUETIGO 8GB - Q75</option><option>ILIMITADO NOCTURNO - Q70</option>
 </select>
-<select id="duracion">
-<option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option>
-<option value="7">7 días</option><option value="15">15 días</option><option value="30" selected>30 días</option>
-</select>
-<input id="puntaje" type="number" value="5" placeholder="Puntaje">
-<button class="btn" onclick="addClient()">+ AGREGAR CLIENTE</button>
+<label>Duración del paquete</label>
+<div class="dias" id="diasBtns">
+<button onclick="setDias(1,this)">1 día</button><button onclick="setDias(2,this)">2 días</button><button onclick="setDias(3,this)">3 días</button><button onclick="setDias(7,this)">7 días</button><button onclick="setDias(15,this)">15 días</button><button class="sel" onclick="setDias(30,this)">30 días</button>
 </div>
-<div class="card">
-<h3>Tabla Maestra de Clientes</h3>
-<div style="overflow:auto">
-<table>
-<tr><th>ID</th><th>Cliente</th><th>Tel</th><th>Paquete</th><th>PIN</th><th>Estado</th><th>Calendario</th></tr>
-<tbody id="tbody"></tbody>
-</table>
+<label>Puntaje del cliente</label><input id="puntaje" type="number" value="5">
+<button class="btn" style="width:100%" onclick="addClient()">AGREGAR CLIENTE</button>
+<p id="msg" style="margin-top:10px;color:#ffee00;text-align:center"></p>
 </div>
-<p id="stats" style="margin-top:10px"></p>
+
+<div class="card" style="text-align:left">
+<h3>📋 Tabla Maestra de Clientes Registrados</h3>
+<div style="overflow:auto;margin-top:10px">
+<table><tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>Paquete</th><th>Días</th><th>PIN</th><th>Estado</th><th>Calendario</th></tr>
+<tbody id="tbody"></tbody></table>
+</div>
+<div class="stats">
+<div class="stat">Total clientes<br><b id="stTotal">0</b></div>
+<div class="stat">Recargas hoy<br><b id="stHoy">0</b></div>
+<div class="stat">Activos<br><b id="stActivos">0</b></div>
+</div>
 </div>
 </div>
 <div id="calendarAdmin"></div>
 </div>
-
 </div>
 
-<script>
-let packages=[
-{name:"1GB",price:10,days:1,desc:"Ideal prueba"},
-{name:"5GB",price:35,days:7,desc:"Semana completa"},
-{name:"8GB",price:65,days:15,desc:"Quincena"},
-{name:"15GB GAMER",price:120,days:30,desc:"El favorito"},
-{name:"PAQUETIGO 8GB",price:75,days:30,desc:"Mejor precio"},
-{name:"DATOS ILIMITADOS NOCTURNO",price:70,days:30,desc:"10pm a 5am"}
-];
-let clientes=JSON.parse(localStorage.getItem("paquetigo")||"[]");
+<a class="wa" target="_blank" href="https://wa.me/50200000000">💬 WhatsApp</a>
 
-function renderPackages(){
-homePackages.innerHTML=listPackages.innerHTML=packages.map(p=>`
-<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Q${p.price}</div><p>${p.days} día(s)</p>
-<a class="btn" style="display:inline-block;text-decoration:none;margin-top:10px" target="_blank" href="https://wa.me/50200000000?text=Hola, quiero el paquete ${p.name} Q${p.price}">SOLICITAR POR WHATSAPP</a></div>`).join("");
-}
-function show(id){
-["inicio","paquetes","portal","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
-function adminLogin(){
-let pass=prompt("Clave administrador (demo: 1234)");
-if(pass==="1234"){show("admin");renderTable();}else alert("Clave incorrecta");
-}
-function save(){localStorage.setItem("paquetigo",JSON.stringify(clientes))}
-function addClient(){
-let c={id:Date.now(),nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:+duracion.value,puntaje:puntaje.value,pin:Math.floor(1000+Math.random()*9000),estado:"PENDIENTE",fecha:new Date().toISOString()};
-clientes.push(c);save();renderTable();alert("Cliente agregado. PIN: "+c.pin);
-}
-function renderTable(){
-tbody.innerHTML=clientes.map((c,i)=>`<tr><td>${i+1}</td><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete} / ${c.dias}d</td><td>${c.pin}</td>
-<td><select onchange="changeState(${i},this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td>
-<td><button class="btn" onclick="showCal(${i},'calendarAdmin')">📅 CALENDARIO</button></td></tr>`).join("");
-stats.innerText=`Total clientes: ${clientes.length} | Activos: ${clientes.filter(x=>x.estado=="ACTIVO").length}`;
-}
-function changeState(i,v){clientes[i].estado=v;if(v=="ACTIVO"||v=="PAGADO")clientes[i].fecha=new Date().toISOString();save()}
-function calendarHTML(c){
-let start=new Date(c.fecha);let days=[];
-for(let d=0;d<c.dias;d++){let dt=new Date(start);dt.setDate(start.getDate()+d);days.push(dt)}
-let end=days[days.length-1];
-return `<div class="card"><h3>📅 Calendario de ${c.nombre}</h3><p>Inicio: ${start.toLocaleDateString()} | Vence: ${end?end.toLocaleDateString():"-"}</p><div class="cal">${days.map((dt,i)=>`<div class="day ${i==days.length-1?"expireDay":"activeDay"}">${dt.getDate()}<br><small>${["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"][dt.getMonth()]}</small></div>`).join("")}</div></div>`;
-}
-function showCal(i,target){document.getElementById(target).innerHTML=calendarHTML(clientes[i]);window.scrollTo(0,document.body.scrollHeight)}
-function loginClient(){
-let c=clientes.find(x=>x.pin==pinInput.value);
-if(!c){alert("PIN no encontrado. Primero registralo en el panel.");return}
-clientProfile.innerHTML=`<div class="card"><h3>👤 ${c.nombre} ${c.apellido}</h3><p>Tel: ${c.tel}</p><p>Paquete: ${c.paquete}</p><p>Estado: ${c.estado}</p><p>Puntaje: ${c.puntaje} ⭐</p></div>`+calendarHTML(c);
-}
+<script>
+const firebaseConfig={apiKey:"AIzaSyDhNjOydth7mhGlbZLgtNkeEpaWzZ1pnHc",authDomain:"paquetes-a9481.firebaseapp.com",projectId:"paquetes-a9481",storageBucket:"paquetes-a9481.firebasestorage.app",messagingSenderId:"294348368928",appId:"1:294348368928:web:de59f3ff3b631e213b6045"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+let clientes=[];let diasSel=30;
+let packages=[{name:"1GB",price:10,days:1,desc:"Para probar"},{name:"5GB",price:35,days:7,desc:"Semana completa"},{name:"8GB",price:65,days:15,desc:"Quincena"},{name:"20GB GAMER",price:150,days:30,desc:"⭐ El favorito"},{name:"PAQUETIGO 8GB",price:75,days:30,desc:"Mejor precio"},{name:"ILIMITADO NOCTURNO",price:70,days:30,desc:"10pm a 5am"}];
+function renderPackages(){let h=packages.map(p=>`<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Q${p.price}</div><span class="pill">${p.days} día(s)</span><br><a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola quiero ${p.name} Q${p.price}">SOLICITAR PAQUETE POR WHATSAPP</a></div>`).join("");homePackages.innerHTML=h;listPackages.innerHTML=h;}
+function show(id){["inicio","paquetes","portal","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function adminLogin(){if(prompt("Clave administrador: 1234")==="1234"){show("admin");load()}else alert("Clave incorrecta")}
+function setDias(d,btn){diasSel=d;document.querySelectorAll("#diasBtns button").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel")}
+function load(){db.collection("clientes").onSnapshot(s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()}));renderTable()})}
+async function addClient(){let pin=Math.floor(1000+Math.random()*9000).toString();msg.innerText="Guardando...";await db.collection("clientes").add({nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:diasSel,puntaje:puntaje.value,pin:pin,estado:"PENDIENTE",fecha:new Date().toISOString()});msg.innerText="✅ Guardado. PIN: "+pin;}
+function renderTable(){tbody.innerHTML=clientes.map((c,i)=>`<tr><td>${i+1}</td><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete}</td><td>${c.dias} días</td><td><b>${c.pin}</b></td><td><select onchange="changeState('${c.id}',this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td><td><button class="btn2" onclick="showCal('${c.id}','calendarAdmin')">📅 VER</button></td></tr>`).join("");stTotal.innerText=clientes.length;stActivos.innerText=clientes.filter(x=>x.estado!="PENDIENTE").length;stHoy.innerText=clientes.length;}
+async function changeState(id,v){await db.collection("clientes").doc(id).update({estado:v,fecha:new Date().toISOString()})}
+function calendarHTML(c){let s=new Date(c.fecha);let days=[];for(let d=0;d<c.dias;d++){let dt=new Date(s);dt.setDate(s.getDate()+d);days.push(dt)}return `<div class="card"><h3>📅 Calendario futurista de ${c.nombre} ${c.apellido}</h3><p>Inicio: ${s.toLocaleDateString()} | Vence: ${days[days.length-1]?.toLocaleDateString()}</p><div class="cal">${days.map((dt,i)=>`<div class="day ${i==days.length-1?"expireDay":"activeDay"}">${dt.getDate()}<br><small>${dt.toLocaleString('es',{month:'short'})}</small></div>`).join("")}</div></div>`;}
+function showCal(id,t){document.getElementById(t).innerHTML=calendarHTML(clientes.find(x=>x.id==id))}
+async function loginClient(){let snap=await db.collection("clientes").where("pin","==",pinInput.value.trim()).get();if(snap.empty){alert("PIN no encontrado");return}let c={id:snap.docs[0].id,...snap.docs[0].data()};clientProfile.innerHTML=`<div class="portal" style="margin-top:14px"><div class="card"><h3>👤 Mi Perfil</h3><p style="font-size:20px;margin:10px">${c.nombre} ${c.apellido}</p><p>📱 ${c.tel}</p><p>📦 ${c.paquete}</p><p>Estado: <b>${c.estado}</b></p><p>⭐ Puntaje: ${c.puntaje}</p></div><div class="card"><h3>📋 Mi Paquete Activo</h3><p style="margin:10px">${c.paquete} por ${c.dias} días</p><p>Te queda ver tu calendario abajo ↓</p></div></div>`+calendarHTML(c);}
 renderPackages();
 </script>
 </body>
