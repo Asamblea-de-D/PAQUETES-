@@ -1,128 +1,162 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paquetes Tigo - Guatemala</title>
+<title>PAQUETIGO - Recargas Tigo</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#000;color:#39ff14;background-image:radial-gradient(circle at 20% 20%,#003300 0,transparent 40%),radial-gradient(circle at 80% 80%,#003300 0,transparent 40%)}
-a{color:#39ff14;text-decoration:none}
-.top{border:2px solid #39ff14;border-radius:18px;margin:12px;padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 0 18px #39ff14;background:#000}
-.logo{font-size:26px;font-weight:bold;color:#39ff14;text-shadow:0 0 10px #39ff14}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:#8aff8a}
-nav a{margin:0 10px;font-weight:bold;font-size:14px}
-.wa{background:#39ff14;color:#000;padding:10px 16px;border-radius:12px;font-weight:bold;box-shadow:0 0 15px #39ff14}
-.hero{padding:30px 20px;max-width:1100px;margin:auto}
-.hero h1{font-size:56px;line-height:1;color:#39ff14;text-shadow:0 0 12px #39ff14,0 0 25px #39ff14;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:20px;max-width:1100px;margin:auto}
-.card{background:#001a00;border:2px solid #39ff14;border-radius:16px;padding:18px;box-shadow:0 0 15px #39ff14}
-.card h3{color:#39ff14;margin:5px 0}
-.tag{background:#39ff14;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold}
-.precio{font-size:28px;color:#39ff14;font-weight:bold}
-.btn{display:block;text-align:center;background:#39ff14;color:#000;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;box-shadow:0 0 12px #39ff14}
-.btn2{background:#000;color:#39ff14;border:2px solid #39ff14;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;box-shadow:0 0 12px #39ff14}
-.box{background:#001a00;border:2px solid #39ff14;border-radius:16px;box-shadow:0 0 15px #39ff14;max-width:900px;margin:20px auto;padding:20px}
-input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:2px solid #39ff14;background:#000;color:#39ff14}
-.barra{background:#003300;height:18px;border-radius:10px;overflow:hidden;border:1px solid #39ff14}
-.relleno{background:#39ff14;height:100%;box-shadow:0 0 12px #39ff14}
-.pagado{background:#39ff14;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.pendiente{background:#ffcc00;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#021207;color:#d8ffe2}
+@keyframes rgbFrame{
+0%{border-color:#ffee00;box-shadow:0 0 25px #ffee00}
+33%{border-color:#ff5722;box-shadow:0 0 25px #ff5722}
+66%{border-color:#ff1744;box-shadow:0 0 25px #ff1744}
+100%{border-color:#ffee00;box-shadow:0 0 25px #ffee00}
+}
+.top{border:4px solid #ffee00;animation:rgbFrame 2s infinite linear;text-align:center;padding:18px;margin:12px;border-radius:16px;background:#000}
+.top h1{color:#00ff41;font-size:34px;letter-spacing:2px;text-shadow:0 0 15px #00ff41}
+.top p{color:#ffee00}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+nav button,.btn{background:#001f0a;color:#00ff41;border:2px solid #00ff41;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
+nav button:hover,.btn:hover{background:#00ff41;color:#000}
+.wrap{max-width:1100px;margin:auto;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.card{border:2px solid #00ff41;border-radius:14px;padding:16px;background:#031a08;text-align:center;box-shadow:0 0 12px #00ff4188}
+.card h3{color:#00ff41}
+.price{font-size:28px;color:#fff;margin:10px}
+input,select{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #00ff41;background:#000;color:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:8px;border-bottom:1px solid #39ff14;text-align:left}
-footer{border:2px solid #39ff14;border-radius:16px;margin:20px;padding:15px;text-align:center;box-shadow:0 0 15px #39ff14}
+th,td{border:1px solid #00ff41;padding:8px;text-align:left}
+th{background:#00ff41;color:#000}
+.hidden{display:none}
+.panel{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+@media(max-width:700px){.panel{grid-template-columns:1fr}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.day{border:1px solid #00ff41;padding:10px;text-align:center;border-radius:8px}
+.activeDay{background:#00ff41;color:#000;font-weight:bold}
+.expireDay{background:#ff1744;color:#fff;font-weight:bold}
 </style>
 </head>
 <body>
 
 <div class="top">
-<div class="logo">📦 Paquetes Tigo<small>RECARGAS • PAQUETES • </small></div>
-<nav><a href="#">INICIO</a><a href="#paquetes">PAQUETES</a><a href="#videos">VIDEOS</a><a href="#portal">PORTAL DEL CLIENTE (PIN)</a></nav>
-<a class="wa" target="_blank" href="https://wa.me/50246573297?text=Hola, quiero información de paquetes">WhatsApp: Escríbenos Ahora</a>
+<h1>⚡ RECARGAS TIGO ⚡</h1>
+<p>PAQUETIGO • Internet rápido • Activación inmediata</p>
 </div>
 
-<div class="hero">
-<h1>COMPRA TUS<br>PAQUETES</h1>
-<p>Recargas instantáneas y paquetes de datos para Guatemala. Rápido, seguro y 24/7 — todo desde un solo lugar.</p>
-<a class="btn" style="display:inline-block;padding:14px 22px" target="_blank" href="https://wa.me/50246573297">💬 WhatsApp: Escríbenos Ahora</a>
-<a class="btn2" style="display:inline-block;width:auto;padding:14px 22px;margin-left:10px" href="#paquetes">Ver Paquetes →</a>
-<p>⚡ Entrega Instantánea &nbsp; 🛡 100% Seguro &nbsp; 🕐 Soporte 24/7</p>
+<nav>
+<button onclick="show('inicio')">INICIO</button>
+<button onclick="show('paquetes')">PAQUETES</button>
+<button onclick="adminLogin()">PANEL ADMIN 🔒</button>
+<button onclick="show('portal')">PORTAL CLIENTE (PIN)</button>
+</nav>
+
+<div class="wrap">
+
+<div id="inicio">
+<h2 style="color:#00ff41;text-align:center">BIENVENIDO A PAQUETIGO</h2>
+<p style="text-align:center;margin:10px">Elegí tu paquete y solicitalo por WhatsApp. Tu calendario se activa al pagar.</p>
+<div class="grid" id="homePackages"></div>
 </div>
 
-<h2 style="text-align:center;color:#39ff14;text-shadow:0 0 10px #39ff14">PAQUETES DISPONIBLES</h2>
-<div class="grid" id="paquetes"></div>
-
-<div class="box" id="videos">
-<h3 style="text-align:center;color:#39ff14">VIDEOS CORTOS - CONSEJOS Y TUTORIALES</h3>
-<p>▶ Cómo ahorrar datos jugando Free Fire &nbsp;|&nbsp; ▶ Activa tu recarga nocturna en 30 segundos &nbsp;|&nbsp; ▶ ¿Qué paquete te conviene?</p>
+<div id="paquetes" class="hidden">
+<h2 style="color:#00ff41">NUESTROS PAQUETES</h2>
+<div class="grid" id="listPackages"></div>
 </div>
 
-<div class="box" id="portal">
-<h3>👤 PORTAL CLIENTE</h3>
-<p>Ingresá tu PIN para ver tu paquete, tu barra de tiempo y tu puntaje:</p>
-<input id="pin" placeholder="Tu PIN Ej. 1289">
-<button class="btn2" onclick="verPortal()">VER MI PAQUETE</button>
-<div id="portalResult"></div>
+<div id="portal" class="hidden">
+<h2 style="color:#00ff41">PORTAL CLIENTE</h2>
+<p>Ingresá tu PIN de 4 dígitos</p>
+<input id="pinInput" placeholder="Ejemplo: 1234">
+<button class="btn" onclick="loginClient()">ENTRAR A MI PERFIL</button>
+<div id="clientProfile"></div>
 </div>
 
-<div class="box">
-<h3>🔒 PANEL DE CONTROL • ADMIN</h3>
-<div id="login">
-<input type="password" id="clave" placeholder="Clave del administrador">
-<button class="btn2" onclick="entrar()">ENTRAR AL PANEL</button>
-</div>
-<div id="panel" class="hidden">
-<input id="nombre" placeholder="Nombre del cliente * obligatorio">
+<div id="admin" class="hidden">
+<h2 style="color:#00ff41">PANEL DE ADMINISTRADOR</h2>
+<div class="panel">
+<div class="card">
+<h3>Registrar Nuevo Cliente</h3>
+<input id="nombre" placeholder="Nombre">
 <input id="apellido" placeholder="Apellido">
-<input id="telefono" placeholder="Teléfono +502 XXXX XXXX">
-<select id="paqueteSel"></select>
-<select id="estado"><option value="pendiente">PENDIENTE</option><option value="pagado">PAGADO / ACTIVO</option></select>
-<button class="btn2" onclick="guardar()">✓ REGISTRAR CLIENTE</button>
-<div id="lista" style="margin-top:15px"></div>
-<button class="btn2" style="margin-top:10px" onclick="location.reload()">CERRAR SESIÓN</button>
+<input id="telefono" placeholder="Teléfono 8 dígitos">
+<select id="paquete">
+<option>1GB - Q10</option><option>2GB - Q20</option><option>3GB - Q30</option>
+<option>5GB - Q35</option><option>8GB - Q65</option><option>20GB - Q150</option>
+<option>PAQUETIGO 8GB - Q75</option>
+</select>
+<select id="duracion">
+<option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option>
+<option value="7">7 días</option><option value="15">15 días</option><option value="30" selected>30 días</option>
+</select>
+<input id="puntaje" type="number" value="5" placeholder="Puntaje">
+<button class="btn" onclick="addClient()">+ AGREGAR CLIENTE</button>
 </div>
+<div class="card">
+<h3>Tabla Maestra de Clientes</h3>
+<div style="overflow:auto">
+<table>
+<tr><th>ID</th><th>Cliente</th><th>Tel</th><th>Paquete</th><th>PIN</th><th>Estado</th><th>Calendario</th></tr>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<p id="stats" style="margin-top:10px"></p>
+</div>
+</div>
+<div id="calendarAdmin"></div>
 </div>
 
-<footer>PAQUETES TIGO • Guatemala • Recargas y Paquetes Digitales • Pagos Seguros • 24/7 Atención por WhatsApp • © 2026 Paquetes Tigo</footer>
+</div>
 
 <script>
-const CLAVE="admin123";
-const WHATSAPP="50246573297";
-const PAQUETES=[
-{nombre:"PAQUETE DATOS 5GB",det:"500 Minutos + 5GB",dias:15,precio:67,tag:"MÁS POPULAR"},
-{nombre:"PAQUETE 10GB",det:"1000 Min + 10GB",dias:30,precio:122,tag:"RECOMENDADO"},
-{nombre:"ILIMITADO NOCTURNO",det:"Ilimitado 12am-6am",dias:7,precio:70,tag:"NOCTURNO"},
-{nombre:"PAQUETE GAMER 20GB",det:"1000 Min + 10GB + Bonus Gamer",dias:30,precio:150,tag:"NUEVO"}
+let packages=[
+{name:"1GB",price:10,days:1,desc:"Ideal prueba"},
+{name:"5GB",price:35,days:7,desc:"Semana completa"},
+{name:"8GB",price:65,days:15,desc:"Quincena"},
+{name:"15GB GAMER",price:120,days:30,desc:"El favorito"},
+{name:"PAQUETIGO 8GB",price:75,days:30,desc:"Mejor precio"},
+{name:"DATOS ILIMITADOS NOCTURNO",price:70,days:30,desc:"10pm a 5am"}
 ];
-let clientes=JSON.parse(localStorage.getItem("tio_clientes")||"[]");
-function render(){
-document.getElementById("paquetes").innerHTML=PAQUETES.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.nombre}</h3><p>${p.det}<br>Vigencia: ${p.dias} DÍAS<br>Redes Sociales Incluidas</p><div class="precio">Q${p.precio}</div><a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero comprar '+p.nombre+' de Q'+p.precio)}">COMPRAR AHORA ></a></div>`).join("");
-document.getElementById("paqueteSel").innerHTML=PAQUETES.map((p,i)=>`<option value="${i}">${p.nombre} — Q${p.precio} (${p.dias} días)</option>`).join("");
+let clientes=JSON.parse(localStorage.getItem("paquetigo")||"[]");
+
+function renderPackages(){
+homePackages.innerHTML=listPackages.innerHTML=packages.map(p=>`
+<div class="card"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Q${p.price}</div><p>${p.days} día(s)</p>
+<a class="btn" style="display:inline-block;text-decoration:none;margin-top:10px" target="_blank" href="https://wa.me/50200000000?text=Hola, quiero el paquete ${p.name} Q${p.price}">SOLICITAR POR WHATSAPP</a></div>`).join("");
 }
-function entrar(){if(document.getElementById("clave").value===CLAVE){login.classList.add("hidden");panel.classList.remove("hidden");lista()}else alert("Clave incorrecta")}
-function guardar(){
-let n=document.getElementById("nombre").value.trim();if(!n){alert("El nombre es obligatorio");return}
-let p=PAQUETES[+document.getElementById("paqueteSel").value];
-let pin=Math.floor(1000+Math.random()*9000);
-clientes.push({nombre:n,apellido:document.getElementById("apellido").value,telefono:document.getElementById("telefono").value,paquete:p.nombre,dias:p.dias,precio:p.precio,estado:document.getElementById("estado").value,fecha:new Date().toISOString().slice(0,10),pin:pin,puntos:50});
-localStorage.setItem("tio_clientes",JSON.stringify(clientes));
-alert("Cliente registrado. Su PIN es: "+pin+"\nMandáselo por WhatsApp");lista();
+function show(id){
+["inicio","paquetes","portal","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
-function restantes(c){let f=new Date(c.fecha);f.setDate(f.getDate()+c.dias);return Math.ceil((f-new Date())/86400000)}
-function lista(){
-document.getElementById("lista").innerHTML="<table><tr><th>NOMBRE</th><th>PAQUETE</th><th>PIN</th><th>ESTADO</th><th></th></tr>"+clientes.map((c,i)=>`<tr><td>${c.nombre} ${c.apellido}</td><td>${c.paquete}</td><td>PIN: ${c.pin}</td><td><span class="${c.estado}">${c.estado.toUpperCase()}</span></td><td><button onclick="cambiar(${i})">Cambiar pago</button> <button onclick="borrar(${i})">Borrar</button></td></tr>`).join("")+"</table><p>Total Clientes: "+clientes.length+"</p>";
+function adminLogin(){
+let pass=prompt("Clave administrador (demo: 1234)");
+if(pass==="1234"){show("admin");renderTable();}else alert("Clave incorrecta");
 }
-function cambiar(i){clientes[i].estado=clientes[i].estado=="pagado"?"pendiente":"pagado";localStorage.setItem("tio_clientes",JSON.stringify(clientes));lista()}
-function borrar(i){if(confirm("¿Borrar?")){clientes.splice(i,1);localStorage.setItem("tio_clientes",JSON.stringify(clientes));lista()}}
-function verPortal(){
-let pin=document.getElementById("pin").value.trim();
-let c=clientes.find(x=>String(x.pin)===pin);
-if(!c){portalResult.innerHTML="<p>PIN no encontrado en este aparato. Si sos el admin, registralo primero en el Panel.</p>";return}
-let r=restantes(c);let pct=Math.max(0,Math.min(100,100-(r/c.dias*100)));
-portalResult.innerHTML=`<div style="margin-top:15px"><h3>⚡ ${c.nombre} ${c.apellido}</h3><p>PAQUETE ACTIVO: <b>${c.paquete}</b></p><p>Estado: ${c.estado.toUpperCase()} | Te quedan <b>${r} días</b></p><div class="barra"><div class="relleno" style="width:${pct}%"></div></div><p>${pct.toFixed(0)}% usado • Puntaje: ${c.puntos} PTS</p><a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=Hola, soy ${c.nombre}, mi PIN es ${c.pin}, quiero recargar">RECARGAR POR WHATSAPP</a></div>`;
+function save(){localStorage.setItem("paquetigo",JSON.stringify(clientes))}
+function addClient(){
+let c={id:Date.now(),nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:+duracion.value,puntaje:puntaje.value,pin:Math.floor(1000+Math.random()*9000),estado:"PENDIENTE",fecha:new Date().toISOString()};
+clientes.push(c);save();renderTable();alert("Cliente agregado. PIN: "+c.pin);
 }
-render();
+function renderTable(){
+tbody.innerHTML=clientes.map((c,i)=>`<tr><td>${i+1}</td><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete} / ${c.dias}d</td><td>${c.pin}</td>
+<td><select onchange="changeState(${i},this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td>
+<td><button class="btn" onclick="showCal(${i},'calendarAdmin')">📅 CALENDARIO</button></td></tr>`).join("");
+stats.innerText=`Total clientes: ${clientes.length} | Activos: ${clientes.filter(x=>x.estado=="ACTIVO").length}`;
+}
+function changeState(i,v){clientes[i].estado=v;if(v=="ACTIVO"||v=="PAGADO")clientes[i].fecha=new Date().toISOString();save()}
+function calendarHTML(c){
+let start=new Date(c.fecha);let days=[];
+for(let d=0;d<c.dias;d++){let dt=new Date(start);dt.setDate(start.getDate()+d);days.push(dt)}
+let end=days[days.length-1];
+return `<div class="card"><h3>📅 Calendario de ${c.nombre}</h3><p>Inicio: ${start.toLocaleDateString()} | Vence: ${end?end.toLocaleDateString():"-"}</p><div class="cal">${days.map((dt,i)=>`<div class="day ${i==days.length-1?"expireDay":"activeDay"}">${dt.getDate()}<br><small>${["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"][dt.getMonth()]}</small></div>`).join("")}</div></div>`;
+}
+function showCal(i,target){document.getElementById(target).innerHTML=calendarHTML(clientes[i]);window.scrollTo(0,document.body.scrollHeight)}
+function loginClient(){
+let c=clientes.find(x=>x.pin==pinInput.value);
+if(!c){alert("PIN no encontrado. Primero registralo en el panel.");return}
+clientProfile.innerHTML=`<div class="card"><h3>👤 ${c.nombre} ${c.apellido}</h3><p>Tel: ${c.tel}</p><p>Paquete: ${c.paquete}</p><p>Estado: ${c.estado}</p><p>Puntaje: ${c.puntaje} ⭐</p></div>`+calendarHTML(c);
+}
+renderPackages();
 </script>
 </body>
 </html>
