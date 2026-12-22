@@ -20,7 +20,7 @@ body{background:#010b03;color:#eaffef}
 h2{color:#00ff41;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{border:2px solid #00ff41;border-radius:16px;padding:18px;background:linear-gradient(180deg,#031a08,#000);text-align:center}
-.btn{display:inline-block;background:#00ff41;color:#000;border:none;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:10px;width:100%}
+.btn{display:inline-block;background:#00ff41;color:#000;border:none;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;text-decoration:none;margin-top:10px;width:100%;text-align:center}
 .btn2{background:transparent;color:#00ff41;border:2px solid #00ff41;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
 input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #00ff41;background:#000;color:#fff}
 label{color:#00ff41;font-weight:bold}
@@ -29,10 +29,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 .panel{display:grid;grid-template-columns:360px 1fr;gap:16px}@media(max-width:800px){.panel{grid-template-columns:1fr}}
 .dias{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.dias button{background:#000;color:#00ff41;border:1px solid #00ff41;padding:8px 12px;border-radius:20px;cursor:pointer}.dias button.sel{background:#00ff41;color:#000;font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;text-align:center}.stat{border:1px solid #00ff41;border-radius:12px;padding:14px}.stat b{font-size:26px;color:#00ff41}
-.alert-ok{background:#00ff41;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-.alert-warn{background:#ffee00;color:#000;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-.alert-danger{background:#ff1744;color:#fff;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:12px;animation:parpadeo 1s infinite}
-/* PORTAL COMO FOTO 1 */
+.alert-ok{background:#00ff41;color:#000;padding:4px 8px;border-radius:20px;font-weight:bold;font-size:11px;display:inline-block}
+.alert-warn{background:#ffee00;color:#000;padding:4px 8px;border-radius:20px;font-weight:bold;font-size:11px;display:inline-block}
+.alert-danger{background:#ff1744;color:#fff;padding:4px 8px;border-radius:20px;font-weight:bold;font-size:11px;display:inline-block;animation:parpadeo 1s infinite}
+.alertaCliente{border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-weight:900;font-size:15px;line-height:1.4}
+.alertaCliente small{font-weight:normal;font-size:12px;display:block;margin-top:4px}
+.alertaBienvenida{background:#00ff4122;border:2px solid #00ff41;color:#00ff41}
+.alertaHoy{background:#ff1744;color:#fff;animation:parpadeo 1s infinite}
+.alertaQueda{background:#ffee00;color:#000}
+.alertaVencido{background:#ff1744;color:#fff}
 .hola{display:flex;justify-content:space-between;align-items:center;margin:16px 0}
 .hola h2{margin:0;font-size:28px}.pts{border:2px solid #00ff41;border-radius:12px;padding:8px 14px;color:#00ff41;font-weight:900}
 .paqueteActivo{border:2px solid #00ff41;border-radius:18px;padding:18px;background:linear-gradient(135deg,#021207,#000);box-shadow:0 0 20px #00ff4144;text-align:left}
@@ -47,13 +52,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 .barra:after{content:"";position:absolute;left:60%;top:-4px;width:20px;height:20px;background:#fff;border-radius:50%;border:3px solid #00ff41}
 .hist{border:1px solid #00ff4155;border-radius:14px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;text-align:left;background:#000}
 .btnComp{border:2px solid #00ff41;color:#00ff41;background:transparent;padding:12px;border-radius:12px;font-weight:900;width:100%;cursor:pointer;margin-top:8px}
-/* COMPROBANTE COMO FOTO 2 */
-#modalComp{display:none;position:fixed;inset:0;background:#000000dd;z-index:99;overflow:auto;padding:16px}
-.comprobante{max-width:480px;margin:auto;border:3px solid #00ff41;animation:rgbFrame 2s infinite linear;border-radius:20px;padding:20px;background:#000;text-align:center}
-.comprobante h1{font-size:32px;font-style:italic}.comprobante h1 span{color:#00ff41}
-.fila{display:flex;justify-content:space-between;border:1px solid #00ff4155;border-radius:12px;padding:12px;margin:10px 0;text-align:left}
-.fila small{color:#aaa;display:block}
-.qr{border:2px solid #00ff41;border-radius:12px;padding:16px;font-size:52px}
+#modalComp{display:none;position:fixed;inset:0;background:#000000dd;z-index:99;overflow:auto;padding:12px}
+.comprobante{max-width:340px;margin:auto;border:3px solid #00ff41;animation:rgbFrame 2s infinite linear;border-radius:16px;padding:12px;background:#000;text-align:center;font-size:13px}
+.comprobante h1{font-size:20px;font-style:italic;line-height:1.1;margin:6px 0}
+.comprobante h1 span{color:#00ff41}
+.comprobante p{font-size:12px}
+.fila{display:flex;justify-content:space-between;border:1px solid #00ff4155;border-radius:10px;padding:7px 9px;margin:6px 0;text-align:left;font-size:13px}
+.fila small{color:#aaa;display:block;font-size:11px}
 .bottomNav{display:flex;justify-content:space-around;border-top:1px solid #00ff41;padding:12px;background:#000;margin-top:20px;color:#00ff41;font-weight:bold;text-align:center}
 </style>
 </head>
@@ -67,11 +72,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 <div id="admin" class="hidden"><h2>🛡️ PANEL ADMIN</h2><div class="panel">
 <div class="card" style="text-align:left"><h3 style="text-align:center">➕ Nuevo Cliente</h3><label>Nombre</label><input id="nombre"><label>Apellido</label><input id="apellido"><label>Teléfono</label><input id="telefono"><label>Paquete</label><select id="paquete"><option>7 Días 5GB - Q35</option><option>1GB - Q10</option><option>8GB - Q65</option><option>20GB GAMER - Q150</option><option>PAQUETIGO 8GB - Q75</option></select><label>Duración</label><div class="dias" id="diasBtns"><button onclick="setDias(1,this)">1 día</button><button onclick="setDias(2,this)">2 días</button><button onclick="setDias(3,this)">3 días</button><button onclick="setDias(7,this)">7 días</button><button onclick="setDias(15,this)">15 días</button><button class="sel" onclick="setDias(30,this)">30 días</button></div><label>Puntaje PTS</label><input id="puntaje" type="number" value="35"><button class="btn" onclick="addClient()">AGREGAR CLIENTE</button><p id="msg" style="color:#ffee00;text-align:center;margin-top:10px"></p></div>
 <div class="card" style="text-align:left"><h3>📋 Clientes</h3><div style="overflow:auto"><table><tr><th>Cliente</th><th>Tel</th><th>Paquete</th><th>PIN</th><th>Estado</th><th>Alerta</th></tr><tbody id="tbody"></tbody></table></div><div class="stats"><div class="stat">Total<br><b id="stTotal">0</b></div><div class="stat">Vence hoy<br><b id="stHoy" style="color:#ff1744">0</b></div><div class="stat">Activos<br><b id="stActivos">0</b></div></div></div>
-</div><div id="calendarAdmin"></div></div>
+</div></div>
 </div>
-
-<div id="modalComp"><div class="comprobante" id="compContent"></div><button class="btn" onclick="document.getElementById('modalComp').style.display='none'">CERRAR ✖</button></div>
-
+<div id="modalComp"><div class="comprobante" id="compContent"></div><button class="btn" style="max-width:340px;display:block;margin:10px auto" onclick="document.getElementById('modalComp').style.display='none'">CERRAR ✖</button></div>
 <script>
 const firebaseConfig={apiKey:"AIzaSyDhNjOydth7mhGlbZLgtNkeEpaWzZ1pnHc",authDomain:"paquetes-a9481.firebaseapp.com",projectId:"paquetes-a9481",storageBucket:"paquetes-a9481.firebasestorage.app",messagingSenderId:"294348368928",appId:"1:294348368928:web:de59f3ff3b631e213b6045"};
 firebase.initializeApp(firebaseConfig);const db=firebase.firestore();let clientes=[],diasSel=30,timerInt=null,clienteActual=null;
@@ -85,18 +88,24 @@ function getInfo(c){let fin=new Date(c.fecha);fin.setDate(fin.getDate()+c.dias);
 async function addClient(){let pin=Math.floor(1000+Math.random()*9000).toString();await db.collection("clientes").add({nombre:nombre.value,apellido:apellido.value,tel:telefono.value,paquete:paquete.value,dias:diasSel,puntaje:puntaje.value,pin,estado:"PENDIENTE",fecha:new Date().toISOString()});msg.innerText="✅ PIN: "+pin}
 function renderTable(){tbody.innerHTML=clientes.map(c=>{let i=getInfo(c);return `<tr><td>${c.nombre} ${c.apellido}</td><td>${c.tel}</td><td>${c.paquete}</td><td><b>${c.pin}</b></td><td><select onchange="changeState('${c.id}',this.value)"><option ${c.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option><option ${c.estado=="ACTIVO"?"selected":""}>ACTIVO</option><option ${c.estado=="PAGADO"?"selected":""}>PAGADO</option></select></td><td><span class="${i.cls}">${i.label}</span><br>${i.d}d ${i.h}h ${i.m}m</td></tr>`}).join("");stTotal.innerText=clientes.length;stActivos.innerText=clientes.filter(x=>x.estado!="PENDIENTE").length;stHoy.innerText=clientes.filter(x=>getInfo(x).diff<86400000&&getInfo(x).diff>=0).length}
 async function changeState(id,v){await db.collection("clientes").doc(id).update({estado:v,fecha:new Date().toISOString()})}
-function verComprobante(c){let i=getInfo(c);let precio=(c.paquete.match(/Q(\d+)/)||[0,35])[1];let folio="TIG-2026-"+Math.floor(100000+Math.random()*899999);compContent.innerHTML=`<div style="color:#00ff41;font-weight:900">tigo | RECARGAS GUATEMALA ⚡</div><h1>COMPROBANTE<br><span>DE RECARGA</span></h1><p>✓ RECARGA EXITOSA • ¡LISTO PARA JUGAR! ✓</p><div class="fila"><span>✅ <b>RECARGA COMPLETADA</b></span><span>FOLIO<br>${folio}</span></div><div class="fila"><span>👤 <small>Cliente</small><b>${c.nombre} ${c.apellido}</b></span></div><div class="fila"><span>📱 <small>Teléfono</small><b>${c.tel}</b></span><span>📶 Tigo</span></div><div class="fila"><span>🎁 <small>Paquete</small><b>${c.paquete}</b></span><b style="color:#00ff41;font-size:24px">Q${precio}</b></div><div class="fila"><span>📞 <small>Beneficios</small>Llamadas ilimitadas a Tigo +100 min</span></div><div class="fila"><span>📅 <small>Vigencia</small><b>${c.dias} días</b></span><span>Vence<br>${i.fin.toLocaleDateString()}</span></div><div class="fila"><span>✈️ <small>Fecha de envío</small>${new Date(c.fecha).toLocaleString()}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="qr">▦<div style="font-size:12px">ESCANEA PARA VERIFICAR</div></div><div class="qr">⭐<div>Puntos ganados</div><b style="color:#00ff41;font-size:28px">+${c.puntaje||precio} PTS</b><div style="font-size:12px">¡SIGUE SUMANDO!</div></div></div><button class="btn" onclick="window.print()">⬇ DESCARGAR COMPROBANTE</button><a class="btn" target="_blank" href="https://wa.me/?text=Mi comprobante PAQUETIGO ${c.paquete} folio ${folio}">💬 ENVIAR POR WHATSAPP</a><p style="font-size:12px;margin-top:10px">paquetigo2026.github.io • Recarga vía web</p>`;document.getElementById('modalComp').style.display='block'}
+function verComprobante(c){let i=getInfo(c);let precio=(c.paquete.match(/Q(\d+)/)||[0,35])[1];let folio="TIG-2026-"+Math.floor(100000+Math.random()*899999);compContent.innerHTML=`<div style="color:#00ff41;font-weight:900;font-size:12px">tigo | RECARGAS GUATEMALA ⚡</div><h1>COMPROBANTE<br><span>DE RECARGA</span></h1><p>✓ RECARGA EXITOSA • ¡LISTO PARA JUGAR! ✓</p><div class="fila"><span>✅ <b>RECARGA COMPLETADA</b></span><span>FOLIO<br>${folio}</span></div><div class="fila"><span>👤 <small>Cliente</small><b>${c.nombre} ${c.apellido}</b></span></div><div class="fila"><span>📱 <small>Teléfono</small><b>${c.tel}</b></span><span>📶 Tigo</span></div><div class="fila"><span>🎁 <small>Paquete</small><b>${c.paquete}</b></span><b style="color:#00ff41;font-size:18px">Q${precio}</b></div><div class="fila"><span>📞 <small>Beneficios</small>Llamadas ilimitadas a Tigo +100 min</span></div><div class="fila"><span>📅 <small>Vigencia</small><b>${c.dias} días</b></span><span>Vence<br>${i.fin.toLocaleDateString()}</span></div><div class="fila"><span>✈️ <small>Fecha de envío</small>${new Date(c.fecha).toLocaleString()}</span></div><button class="btn" onclick="window.print()">⬇ DESCARGAR COMPROBANTE</button><a class="btn" target="_blank" href="https://wa.me/?text=Mi comprobante PAQUETIGO ${c.paquete} folio ${folio}">💬 ENVIAR POR WHATSAPP</a><p style="font-size:11px;margin-top:8px">paquetigo2026.github.io • Recarga vía web</p>`;document.getElementById('modalComp').style.display='block'}
 async function loginClient(){let snap=await db.collection("clientes").where("pin","==",pinInput.value.trim()).get();if(snap.empty){alert("PIN no encontrado");return}let c={id:snap.docs[0].id,...snap.docs[0].data()};clienteActual=c;let i=getInfo(c);let precio=(c.paquete.match(/Q(\d+)/)||[0,35])[1];let gb=(c.paquete.match(/(\d+)GB/)||[0,5])[1];let totalMs=c.dias*86400000;let usadoPct=Math.min(100,Math.max(0,((totalMs-i.diff)/totalMs*100)));let usados=(gb*usadoPct/100).toFixed(1);let quedan=(gb-usados).toFixed(1);
-clientProfile.innerHTML=`<div class="hola"><div><h2>Hola <span style="color:#00ff41">${c.nombre}</span></h2><p>Bienvenido de nuevo 👋</p></div><div class="pts">🏆 ${c.puntaje||precio} PTS</div></div>
+let alertaTxt="",alertaCls="alertaBienvenida";
+if(i.diff<0){alertaCls="alertaVencido";alertaTxt=`❌ ${c.nombre.toUpperCase()} ${c.apellido.toUpperCase()} - ${c.tel}<br>TU PAQUETE VENCIÓ<small>Tu paquete ${c.paquete} venció el ${i.fin.toLocaleDateString()}<br>Renová tu paquete para seguir navegando</small>`}
+else if(i.diff<86400000){alertaCls="alertaHoy";alertaTxt=`🚨 ${c.nombre.toUpperCase()} - ${c.tel}<br>¡TU PAQUETE VENCE HOY!<small>Te quedan ${i.d}d ${i.h}h ${i.m}m - Tu ${c.paquete} vence hoy<br>Recargá antes de que se acabe</small>`}
+else if(i.diff<172800000){alertaCls="alertaQueda";alertaTxt=`⚠️ ${c.nombre.toUpperCase()} - ${c.tel}<br>TE QUEDA 1 DÍA<small>Tu ${c.paquete} vence el ${i.fin.toLocaleDateString()}<br>Te quedan ${i.d}d ${i.h}h - No te quedés sin internet</small>`}
+else{alertaCls="alertaBienvenida";alertaTxt=`👋 ¡BIENVENIDO, ${c.nombre.toUpperCase()} ${c.apellido.toUpperCase()}!<br><small>📱 ${c.tel} • 📦 ${c.paquete}<br>Tu paquete está ACTIVO hasta el ${i.fin.toLocaleDateString()}<br>Te quedan ${i.d} días</small>`}
+clientProfile.innerHTML=`<div class="alertaCliente ${alertaCls}">${alertaTxt}</div>
+<div class="hola"><div><h2>Hola <span style="color:#00ff41">${c.nombre}</span></h2><p>Bienvenido de nuevo 👋<br><small>${c.tel}</small></p></div><div class="pts">🏆 ${c.puntaje||precio} PTS</div></div>
 <div class="paqueteActivo"><span class="badgeAct">● PAQUETE ACTIVO</span><span class="${i.cls}" style="float:right">${i.label}</span>
 <div class="bigPaq"><div><div class="diasTxt">${c.dias} Días</div><div class="gbTxt">${gb}GB</div><p>📦 Plan de ${c.dias} días<br>${gb}GB de datos</p></div><div><div style="font-size:50px">⚡</div><div class="precioBig">Q${precio}</div><p>/ ${c.dias} días</p></div></div>
 <p>🕒 Tiempo restante <span style="float:right">Vence: ${i.fin.toLocaleString()}</span></p>
 <div class="timerBoxes"><div class="tbox"><b id="td">${i.d}</b><small>DÍAS</small></div>:<div class="tbox"><b id="th">${i.h}</b><small>HORAS</small></div>:<div class="tbox"><b id="tm">${i.m}</b><small>MIN</small></div>:<div class="tbox"><b id="ts">${i.s}</b><small>SEG</small></div></div>
-<p>Uso de datos <span style="float:right">${quedan} GB restantes ${Math.round(100-usadoPct)}%</span><br><small>${usados} GB usados</small></p><div class="barra"></div><small>0 GB &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${gb} GB</small></div>
-<h3 style="color:#00ff41;margin:18px 0">🕒 Historial <span style="float:right;font-size:14px">Ver todo ›</span></h3>
+<p>Uso de datos <span style="float:right">${quedan} GB restantes ${Math.round(100-usadoPct)}%</span><br><small>${usados} GB usados</small></p><div class="barra"></div><small>0 GB &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${gb} GB</small></div>
+<h3 style="color:#00ff41;margin:18px 0">🕒 Historial</h3>
 <div class="hist"><span>📦 <b>Paquete ${c.dias} Días ${gb}GB</b><br><small>${new Date(c.fecha).toLocaleString()}</small></span><span style="text-align:right"><b style="color:#00ff41">Q${precio}</b><br><span class="${i.cls}">${c.estado}</span></span></div>
 <button class="btnComp" onclick="verComprobante(clienteActual)">👁 VER COMPROBANTE ›</button>
-<a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola soy ${c.nombre} necesito soporte">💬 Soporte por WhatsApp</a>
+<a class="btn" target="_blank" href="https://wa.me/50200000000?text=Hola soy ${c.nombre} ${c.tel} necesito soporte, mi paquete ${c.paquete}">💬 Soporte por WhatsApp</a>
 <div class="bottomNav"><span>🏠<br>Inicio</span><span>📊<br>Datos</span><span>📋<br>Historial</span><span>👤<br>Perfil</span></div>`;
 clearInterval(timerInt);timerInt=setInterval(()=>{let n=getInfo(c);if(document.getElementById('td')){td.innerText=n.d;th.innerText=n.h;tm.innerText=n.m;ts.innerText=n.s}},1000)}
 renderPackages();
